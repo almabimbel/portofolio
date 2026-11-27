@@ -6,8 +6,8 @@
     <title>Alma Bimbel - Portofolio & Arena Kuis ASAS MI Jepara 2026/2027</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Nunito, Plus Jakarta Sans & Amiri (Tipografi Arab Berharakat) -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&family=Nunito:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -17,6 +17,14 @@
         }
         h1, h2, h3, h4, .font-heading {
             font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Tipografi Arab Besar & Berharakat Rapi */
+        .arabic-text {
+            font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+            direction: rtl;
+            unicode-bidi: isolate;
+            line-height: 1.95;
+            letter-spacing: 0.01em;
         }
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
@@ -466,12 +474,18 @@
                         <span>👩‍🏫 Dashboard Guru</span>
                     </button>
                     <div class="hidden md:block pl-1">
-                        <h1 class="text-sm font-heading font-extrabold text-amber-300 leading-tight">ASAS Bahasa Indonesia Kelas I MI</h1>
+                        <h1 id="quiz-header-title" class="text-sm font-heading font-extrabold text-amber-300 leading-tight">ASAS Bahasa Indonesia Kelas I MI</h1>
                         <p class="text-[11px] text-indigo-200">Alma Bimbel • Kab. Jepara TA 2026/2027</p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-2">
+                    <!-- Pemilih Mapel Cepat di Header Arena -->
+                    <select id="header-subject-select" onchange="switchQuizSubject(this.value)"
+                            class="bg-indigo-900/90 border border-indigo-400/40 text-amber-300 font-extrabold text-xs rounded-xl px-2.5 py-2 focus:outline-none cursor-pointer">
+                        <option value="bindo">📘 B. Indonesia</option>
+                        <option value="arab">🕌 B. Arab</option>
+                    </select>
                     <span id="quiz-live-status" class="inline-flex items-center gap-1.5 bg-emerald-950/90 border border-emerald-500/40 px-3 py-1.5 rounded-full text-[11px] sm:text-xs text-emerald-300 font-extrabold">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                         <span>🟢 Live Terhubung ke Server</span>
@@ -498,10 +512,22 @@
                         <div class="inline-block px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 font-extrabold text-xs sm:text-sm mb-3">
                             ✨ ASESMEN SUMATIF AKHIR SEMESTER (ASAS) 2026/2027 ✨
                         </div>
-                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-white mb-2">Masuk ke Arena Kuis Live</h2>
-                        <p class="text-indigo-200 text-sm mb-5">
-                            Nama dan skormu akan langsung tampil di <b>Papan Peringkat Live</b> dan <b>Dashboard Guru Alma Bimbel</b>!
+                        <h2 id="lobby-subject-heading" class="font-heading text-2xl sm:text-4xl font-extrabold text-white mb-2">ASAS Bahasa Indonesia • Kelas I MI</h2>
+                        <p class="text-indigo-200 text-sm mb-4">
+                            Pilih mata pelajaran di bawah, lalu masukkan nama untuk bergabung ke <b>Papan Peringkat Live</b>!
                         </p>
+
+                        <!-- Tab Switcher Mata Pelajaran di Lobby -->
+                        <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto mb-5 bg-indigo-950/80 p-1.5 rounded-2xl border border-indigo-500/30">
+                            <button type="button" id="lobby-tab-bindo" onclick="switchQuizSubject('bindo')"
+                                    class="py-2.5 px-3 rounded-xl font-heading font-extrabold text-xs sm:text-sm bg-amber-400 text-indigo-950 shadow transition cursor-pointer">
+                                📘 Bahasa Indonesia
+                            </button>
+                            <button type="button" id="lobby-tab-arab" onclick="switchQuizSubject('arab')"
+                                    class="py-2.5 px-3 rounded-xl font-heading font-extrabold text-xs sm:text-sm text-indigo-200 hover:text-white transition cursor-pointer">
+                                🕌 Bahasa Arab
+                            </button>
+                        </div>
 
                         <!-- Preview Siswa Aktif dari Firebase -->
                         <div id="lobby-active-preview" class="mb-5 p-3 rounded-2xl bg-indigo-950/70 border border-indigo-500/30 text-xs text-indigo-200">
@@ -582,40 +608,42 @@
                             <span id="q-bab-badge" class="px-3 py-1 rounded-full bg-indigo-700/80 border border-indigo-400/30 text-indigo-100 text-xs font-extrabold">
                                 BAB 1. BUNYI YANG DIDENGAR
                             </span>
-
                             <div class="flex items-center gap-2">
                                 <button type="button" onclick="readActiveQuestionAloud()"
-                                        class="px-4 py-2 rounded-full bg-sky-400 hover:bg-sky-300 text-indigo-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg transition active:scale-95 cursor-pointer">
+                                        class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-indigo-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg transition active:scale-95 cursor-pointer">
                                     <span>🔊</span> <span id="tts-status-text">Bacakan Soal</span>
                                 </button>
-                                <span id="q-mode-badge" class="hidden sm:inline-block px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
+                                <span id="q-mode-badge" class="hidden sm:inline-block px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-500/40 text-indigo-200 text-xs font-extrabold">
                                     Pilihan Ganda
                                 </span>
                             </div>
                         </div>
 
-                        <!-- Ilustrasi SVG -->
-                        <div id="q-svg-box" class="hidden my-2 mx-auto w-36 h-36 sm:w-44 sm:h-44 bg-white rounded-3xl p-3 shadow-inner flex items-center justify-center animate-float-slow border-4 border-indigo-300/50">
+                        <!-- Kotak Ilustrasi SVG -->
+                        <div id="q-svg-box" class="hidden my-2 mx-auto w-36 h-36 sm:w-44 sm:h-44 bg-white rounded-3xl p-3 shadow-inner flex items-center justify-center animate-float-slow border-4 border-amber-400/60">
                         </div>
 
-                        <!-- Cerita & Teks Pertanyaan -->
-                        <div class="my-3 text-center">
-                            <p id="q-story-box" class="hidden bg-indigo-950/75 border border-indigo-400/30 rounded-2xl p-4 text-indigo-100 text-sm sm:text-base italic mb-4 leading-relaxed"></p>
+                        <!-- Cerita, Teks Pertanyaan & Kotak Arab -->
+                        <div class="my-3 text-center space-y-3">
+                            <p id="q-story-box" class="hidden bg-indigo-950/75 border border-indigo-400/30 rounded-2xl p-4 text-indigo-100 text-sm sm:text-base italic mb-3 leading-relaxed"></p>
                             <h3 id="q-question-text" class="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-white leading-snug">
                                 Memuat soal...
                             </h3>
+                            <div id="q-arabic-box" class="hidden max-w-2xl mx-auto px-6 py-4 rounded-2xl bg-indigo-950/90 border-2 border-amber-400/40 shadow-inner">
+                                <p id="q-arabic-text" class="arabic-text text-3xl sm:text-5xl font-bold text-amber-300"></p>
+                            </div>
                         </div>
 
-                        <!-- Opsi Pilihan Ganda (No 1 - 20) -->
+                        <!-- Opsi Pilihan Ganda -->
                         <div id="mc-options-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-4">
                         </div>
 
-                        <!-- Papan Game Menarik Garis (No 21 - 25) -->
+                        <!-- Papan Game Menarik Garis -->
                         <div id="matching-game-box" class="hidden mt-4 w-full">
                             <div class="bg-indigo-950/75 p-4 sm:p-6 rounded-2xl border border-indigo-400/30">
                                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                                    <p class="text-xs sm:text-sm font-extrabold text-amber-300">
-                                        ✏️ Tarik garis (atau klik kiri lalu klik kanan) untuk mencocokkan soal no. 21–25!
+                                    <p id="matching-instruction-text" class="text-xs sm:text-sm font-extrabold text-amber-300">
+                                        ✏️ Tarik garis (atau klik kiri lalu klik kanan) untuk mencocokkan soal!
                                     </p>
                                     <button type="button" onclick="clearMatchingLines()" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-indigo-200 border border-indigo-500/40 font-bold cursor-pointer">
                                         🔄 Ulangi Garis
@@ -631,6 +659,20 @@
                                 <button type="button" id="btn-check-matching" onclick="evaluateMatchingLines()"
                                         class="w-full mt-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-indigo-950 font-heading font-extrabold text-base sm:text-lg btn-3d cursor-pointer">
                                     PERIKSA JAWABAN GARIS ✓
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Papan Soal Kotak Centang Multi-Pilih (Bahasa Arab No. 24) -->
+                        <div id="checkbox-game-box" class="hidden mt-4 w-full max-w-2xl mx-auto">
+                            <div class="bg-indigo-950/80 p-4 sm:p-6 rounded-2xl border border-indigo-400/30 space-y-3 text-left">
+                                <p class="text-xs sm:text-sm font-extrabold text-amber-300 mb-2">
+                                    ☑️ Berilah tanda centang (✓) pada pernyataan-pernyataan yang benar! (Bisa lebih dari satu)
+                                </p>
+                                <div id="checkbox-options-container" class="space-y-2.5"></div>
+                                <button type="button" id="btn-check-checkbox" onclick="evaluateCheckboxQuestion()"
+                                        class="w-full mt-4 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-heading font-extrabold text-base sm:text-lg btn-3d cursor-pointer">
+                                    PERIKSA TANDA CENTANG ✓
                                 </button>
                             </div>
                         </div>
@@ -661,11 +703,11 @@
                                 <span id="res-final-score" class="font-heading font-extrabold text-xl sm:text-2xl text-amber-400">0</span>
                             </div>
                             <div class="bg-emerald-950/75 border border-emerald-500/30 p-3.5 rounded-2xl">
-                                <span class="text-[11px] text-emerald-300 block">Pilihan Ganda</span>
+                                <span class="text-[11px] text-emerald-300 block">Bagian A (PG)</span>
                                 <span id="res-pg-score" class="font-heading font-extrabold text-xl sm:text-2xl text-emerald-400">0/20</span>
                             </div>
                             <div class="bg-purple-950/75 border border-purple-500/30 p-3.5 rounded-2xl">
-                                <span class="text-[11px] text-purple-300 block">Tarik Garis</span>
+                                <span class="text-[11px] text-purple-300 block">Bagian B</span>
                                 <span id="res-match-score" class="font-heading font-extrabold text-xl sm:text-2xl text-purple-300">0/5</span>
                             </div>
                             <div class="bg-sky-950/75 border border-sky-500/30 p-3.5 rounded-2xl">
@@ -680,7 +722,7 @@
                                     class="px-5 py-3.5 rounded-2xl bg-indigo-700 hover:bg-indigo-600 text-white font-heading font-extrabold text-sm btn-3d cursor-pointer">
                                 📖 Kunci Jawaban & Pembahasan
                             </button>
-                            <a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel,%20saya%20telah%20menyelesaikan%20latihan%20ASAS%20Bahasa%20Indonesia%20Kelas%201%20MI." target="_blank" rel="noopener noreferrer"
+                            <a id="res-wa-link" href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel,%20saya%20telah%20menyelesaikan%20latihan%20ASAS%20Kelas%201%20MI." target="_blank" rel="noopener noreferrer"
                                class="px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-extrabold text-sm btn-3d">
                                 💬 Hubungi Guru Alma Bimbel
                             </a>
@@ -725,11 +767,16 @@
                     <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-xl font-bold">👩‍🏫</div>
                     <div>
                         <h1 class="font-heading font-extrabold text-base sm:text-lg text-white leading-tight">Dashboard Pantau Guru — Alma Bimbel</h1>
-                        <p class="text-xs text-slate-400">Monitoring Real-Time ASAS Bahasa Indonesia Kelas I MI (TA 2026/2027)</p>
+                        <p id="teacher-subtitle-subject" class="text-xs text-slate-400">Monitoring Real-Time ASAS Bahasa Indonesia Kelas I MI (TA 2026/2027)</p>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
+                    <select id="teacher-subject-select" onchange="switchQuizSubject(this.value)"
+                            class="bg-slate-800 border border-slate-600 text-amber-300 font-extrabold text-xs rounded-xl px-3 py-2 focus:outline-none cursor-pointer">
+                        <option value="bindo">📘 Mapel: Bahasa Indonesia</option>
+                        <option value="arab">🕌 Mapel: Bahasa Arab</option>
+                    </select>
                     <span id="teacher-live-indicator" class="px-3 py-1.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">
                         🟢 Live Terhubung ke Server
                     </span>
@@ -769,7 +816,7 @@
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                     <h2 class="font-heading font-extrabold text-lg text-slate-900">Daftar Nilai & Progres Siswa (Otomatis Update Tiap 2,5 Detik)</h2>
-                    <p class="text-xs text-slate-500">Data tersinkronisasi langsung dengan Firebase Realtime Database (`sessions/asas_bindo_1`).</p>
+                    <p id="teacher-session-path-info" class="text-xs text-slate-500">Data tersinkronisasi langsung dengan Firebase Realtime Database (`sessions/asas_bindo_1`).</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5">
@@ -879,18 +926,100 @@
     ========================================================================== -->
     <script>
         // ==========================================
-        // 1. KONFIGURASI FIREBASE REALTIME DATABASE
+        // 1. KONFIGURASI MULTI-MAPEL & FIREBASE REALTIME DATABASE
         // ==========================================
-        const FIREBASE_BASE = "https://almabimbel-live-default-rtdb.asia-southeast1.firebasedatabase.app/sessions/asas_bindo_1";
-        const FIREBASE_URL = `${FIREBASE_BASE}.json`;
+        const FIREBASE_ROOT = "https://almabimbel-live-default-rtdb.asia-southeast1.firebasedatabase.app/sessions";
 
+        const SUBJECT_META = {
+            bindo: {
+                key: 'bindo',
+                sessionNode: 'asas_bindo_1',
+                title: 'ASAS Bahasa Indonesia Kelas I MI',
+                shortTitle: 'Bahasa Indonesia',
+                emoji: '📘'
+            },
+            arab: {
+                key: 'arab',
+                sessionNode: 'asas_bahasa_arab_1',
+                title: 'ASAS Bahasa Arab Kelas I MI',
+                shortTitle: 'Bahasa Arab',
+                emoji: '🕌'
+            }
+        };
+
+        let activeSubjectKey = 'bindo';
         let liveStudentsData = []; // Array terurut dari Firebase
         let pollingIntervalId = null;
+
+        function getActiveFirebaseBase() {
+            return `${FIREBASE_ROOT}/${SUBJECT_META[activeSubjectKey].sessionNode}`;
+        }
+
+        function getActiveFirebaseUrl() {
+            return `${getActiveFirebaseBase()}.json`;
+        }
+
+        function switchQuizSubject(subjectKey) {
+            if (!SUBJECT_META[subjectKey]) return;
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            activeSubjectKey = subjectKey;
+            const meta = SUBJECT_META[subjectKey];
+
+            // Sinkronkan dropdown & tab lobby
+            const hSel = document.getElementById('header-subject-select');
+            const tSel = document.getElementById('teacher-subject-select');
+            if (hSel) hSel.value = subjectKey;
+            if (tSel) tSel.value = subjectKey;
+
+            const tabBindo = document.getElementById('lobby-tab-bindo');
+            const tabArab = document.getElementById('lobby-tab-arab');
+            if (tabBindo && tabArab) {
+                if (subjectKey === 'bindo') {
+                    tabBindo.className = 'py-2.5 px-3 rounded-xl font-heading font-extrabold text-xs sm:text-sm bg-amber-400 text-indigo-950 shadow transition cursor-pointer';
+                    tabArab.className = 'py-2.5 px-3 rounded-xl font-heading font-extrabold text-xs sm:text-sm text-indigo-200 hover:text-white transition cursor-pointer';
+                } else {
+                    tabArab.className = 'py-2.5 px-3 rounded-xl font-heading font-extrabold text-xs sm:text-sm bg-emerald-400 text-slate-950 shadow transition cursor-pointer';
+                    tabBindo.className = 'py-2.5 px-3 rounded-xl font-heading font-extrabold text-xs sm:text-sm text-indigo-200 hover:text-white transition cursor-pointer';
+                }
+            }
+
+            // Update judul pada UI Arena & Dashboard Guru
+            const qTitle = document.getElementById('quiz-header-title');
+            const lHead = document.getElementById('lobby-subject-heading');
+            const tSub = document.getElementById('teacher-subtitle-subject');
+            const tPath = document.getElementById('teacher-session-path-info');
+            const waLink = document.getElementById('res-wa-link');
+
+            if (qTitle) qTitle.textContent = meta.title;
+            if (lHead) lHead.textContent = `${meta.title} (2026/2027)`;
+            if (tSub) tSub.textContent = `Monitoring Real-Time ${meta.title} (TA 2026/2027)`;
+            if (tPath) tPath.textContent = `Data tersinkronisasi langsung dengan Firebase Realtime Database (sessions/${meta.sessionNode}).`;
+            if (waLink) {
+                waLink.href = `https://wa.me/6285536332320?text=${encodeURIComponent(`Assalamu'alaikum Alma Bimbel, saya telah menyelesaikan latihan ${meta.title}.`)}`;
+            }
+
+            // Kembali ke lobby jika sedang bermain
+            document.getElementById('quiz-play').classList.add('hidden');
+            document.getElementById('quiz-play').classList.remove('flex');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-lobby').classList.remove('hidden');
+
+            liveStudentsData = [];
+            renderLobbyActivePreview();
+            renderLiveSidebarLeaderboard();
+            renderTeacherDashboardTable();
+            fetchLiveStudentsFromFirebase();
+        }
+
+        function launchSubjectQuiz(subjectKey) {
+            switchQuizSubject(subjectKey);
+            switchToView('quiz');
+        }
 
         // Push profil awal siswa ke Firebase (PUT)
         async function pushStudentJoinToFirebase(studentObj) {
             try {
-                const res = await fetch(`${FIREBASE_BASE}/${studentObj.id}.json`, {
+                const res = await fetch(`${getActiveFirebaseBase()}/${studentObj.id}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(studentObj)
@@ -905,7 +1034,7 @@
         // Update progres / skor siswa ke Firebase (PATCH)
         async function patchStudentProgressToFirebase(studentId, patchData) {
             try {
-                const res = await fetch(`${FIREBASE_BASE}/${studentId}.json`, {
+                const res = await fetch(`${getActiveFirebaseBase()}/${studentId}.json`, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(patchData)
@@ -920,7 +1049,7 @@
         // Polling semua siswa dari Firebase (GET)
         async function fetchLiveStudentsFromFirebase() {
             try {
-                const res = await fetch(FIREBASE_URL, { cache: 'no-store' });
+                const res = await fetch(getActiveFirebaseUrl(), { cache: 'no-store' });
                 if (!res.ok) throw new Error('Network response error');
                 const data = await res.json();
                 updateConnectionBadges(true);
@@ -931,10 +1060,12 @@
                     liveStudentsData = Object.values(data).filter(item => item && item.name);
                 }
 
-                // Urutkan berdasarkan skor tertinggi, lalu jumlah benar, lalu waktu update
+                // Urutkan berdasarkan nilai/skor tertinggi, lalu jumlah benar, lalu waktu update
                 liveStudentsData.sort((a, b) => {
+                    const gradeA = typeof a.grade100 === 'number' ? a.grade100 : Math.round(((a.correctCount || 0) / 25) * 100);
+                    const gradeB = typeof b.grade100 === 'number' ? b.grade100 : Math.round(((b.correctCount || 0) / 25) * 100);
+                    if (gradeB !== gradeA) return gradeB - gradeA;
                     if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
-                    if ((b.correctCount || 0) !== (a.correctCount || 0)) return (b.correctCount || 0) - (a.correctCount || 0);
                     return (a.updatedAt || 0) - (b.updatedAt || 0);
                 });
 
@@ -1012,11 +1143,22 @@
         const CATALOG_SOAL = [
             {
                 id: 'asas-bi-1',
+                subjectKey: 'bindo',
                 category: 'mi-kelas1',
                 badge: 'MI Kelas 1 • TA 2026/2027',
                 title: 'ASAS Bahasa Indonesia Kelas I MI Kab. Jepara',
                 desc: 'Simulasi lengkap 25 soal (Pilihan Ganda + Game Tarik Garis) dilengkapi Suara Pembaca Soal dan Peringkat Live Online.',
                 tags: ['🔊 Suara Pembaca Soal', '✍️ Tarik Garis', '🏆 Live Ranking'],
+                isLiveGame: true
+            },
+            {
+                id: 'asas-arab-1',
+                subjectKey: 'arab',
+                category: 'mi-kelas1',
+                badge: 'MI Kelas 1 • Bahasa Arab',
+                title: 'ASAS Bahasa Arab Kelas I MI Kab. Jepara',
+                desc: '25 Soal lengkap Bab Perkenalan & Keluargaku dengan tulisan Arab berharakat jelas, Suara Pembaca, Tarik Garis & Kotak Centang.',
+                tags: ['🕌 Arab Berharakat', '🔊 Audio Soal', '✍️ Tarik Garis'],
                 isLiveGame: true
             },
             {
@@ -1044,15 +1186,6 @@
                 title: 'Try Out Asesmen Madrasah Matematika',
                 desc: 'Latihan pecahan, perbandingan, keliling dan luas bangun datar, serta statistika dasar untuk persiapan ujian akhir.',
                 tags: ['30 Butir Soal', 'Pembahasan'],
-                isLiveGame: false
-            },
-            {
-                id: 'am-ipas-5',
-                category: 'sd-mi-atas',
-                badge: 'SD/MI Kelas 4–6',
-                title: 'Bank Soal IPAS (Alam & Sosial)',
-                desc: 'Materi ekosistem, wujud zat, kenampakan alam Jawa Tengah, dan keberagaman budaya Nusantara.',
-                tags: ['25 Butir Soal', 'Kurikulum Merdeka'],
                 isLiveGame: false
             },
             {
@@ -1091,7 +1224,7 @@
                 ).join('');
 
                 const actionBtn = item.isLiveGame
-                    ? `<button type="button" onclick="switchToView('quiz')"
+                    ? `<button type="button" onclick="launchSubjectQuiz('${item.subjectKey || 'bindo'}')"
                                class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">
                            ▶️ Mulai Game Kuis Sekarang
                        </button>`
@@ -1190,10 +1323,43 @@
                 <line x1="60" y1="10" x2="60" y2="18" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
                 <line x1="25" y1="30" x2="32" y2="35" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
                 <line x1="95" y1="30" x2="88" y2="35" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            </svg>`,
+            siswa_belajar: `<svg viewBox="0 0 140 120" class="w-full h-full">
+                <rect x="10" y="12" width="120" height="58" rx="6" fill="#065f46" stroke="#92400e" stroke-width="4"/>
+                <text x="70" y="46" text-anchor="middle" fill="#fef08a" font-family="Amiri, serif" font-size="22" font-weight="bold">تِلْمِيذٌ</text>
+                <circle cx="70" cy="64" r="14" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+                <path d="M56 58 Q70 46 84 58" fill="#1e293b"/>
+                <circle cx="65" cy="63" r="2" fill="#1e293b"/>
+                <circle cx="75" cy="63" r="2" fill="#1e293b"/>
+                <path d="M66 69 Q70 73 74 69" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+                <path d="M48 96 C48 80, 92 80, 92 96 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                <rect x="30" y="96" width="80" height="14" rx="3" fill="#b45309"/>
+                <polygon points="52,96 70,88 88,96 70,101" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+            </svg>`,
+            ibu_berhijab: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <path d="M30 62 C30 24, 90 24, 90 62 L96 104 L24 104 Z" fill="#10b981" stroke="#047857" stroke-width="3"/>
+                <circle cx="60" cy="56" r="21" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+                <circle cx="53" cy="53" r="2.5" fill="#1e293b"/>
+                <circle cx="67" cy="53" r="2.5" fill="#1e293b"/>
+                <circle cx="48" cy="60" r="3" fill="#fda4af" opacity="0.7"/>
+                <circle cx="72" cy="60" r="3" fill="#fda4af" opacity="0.7"/>
+                <path d="M54 63 Q60 69 66 63" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M39 58 Q60 76 81 58 L86 104 L34 104 Z" fill="#34d399" opacity="0.5"/>
+            </svg>`,
+            kakek_berpeci: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <rect x="42" y="16" width="36" height="16" rx="4" fill="#1e293b"/>
+                <circle cx="60" cy="54" r="23" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+                <path d="M37 46 C34 52, 36 60, 40 62" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+                <path d="M83 46 C86 52, 84 60, 80 62" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+                <path d="M44 64 Q60 88 76 64 Q60 72 44 64 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <circle cx="52" cy="50" r="2.5" fill="#1e293b"/>
+                <circle cx="68" cy="50" r="2.5" fill="#1e293b"/>
+                <path d="M55 59 Q60 63 65 59" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+                <path d="M28 106 C28 82, 92 82, 92 106 Z" fill="#0d9488"/>
             </svg>`
         };
 
-        const QUIZ_QUESTIONS = [
+        const QUIZ_QUESTIONS_BINDO = [
             { id: 1, type: 'mc', bab: 'BAB 1. BUNYI YANG DIDENGAR', question: 'Guru mengucapkan bunyi "meong ... meong ...". Bunyi tersebut berasal dari ....', options: ['A. kucing', 'B. ayam', 'C. sapi'], correctIndex: 0, explanation: 'Kucing mengeluarkan bunyi "meong... meong...".' },
             { id: 2, type: 'mc', bab: 'BAB 1. BUNYI YANG DIDENGAR', question: 'Manakah bunyi yang terdengar paling keras?', options: ['A. Suara bisikan', 'B. Suara petir', 'C. Suara detak jam'], correctIndex: 1, explanation: 'Suara petir terdengar paling keras dibandingkan suara bisikan dan detak jam.' },
             { id: 3, type: 'mc', bab: 'BAB 1. BUNYI YANG DIDENGAR', question: 'Berikut ini kata yang diawali huruf B adalah ....', options: ['A. sapi', 'B. buku', 'C. meja'], correctIndex: 1, explanation: 'Kata "buku" diawali dengan huruf B.' },
@@ -1229,6 +1395,87 @@
                 explanation: 'Bagian B (Soal Nomor 21–25) telah selesai diperiksa!'
             }
         ];
+
+        const QUIZ_QUESTIONS_ARAB = [
+            { id: 1, type: 'mc', bab: 'BAB 1. التَّعَارُفُ (PERKENALAN)', question: '1. Perhatikan kalimat berikut! Kata ganti yang tepat untuk melengkapi kalimat tersebut adalah ....', arabicPrompt: 'هُوَ ....... تِلْمِيذٌ', ttsText: 'Nomor 1. Perhatikan kalimat berikut. Huwa titik-titik tilmidzun. Kata ganti yang tepat untuk melengkapi kalimat tersebut adalah: A, Hiya. B, Ana. C, Huwa.', options: ['A. هِيَ', 'B. أَنَا', 'C. هُوَ'], optionArabic: true, correctIndex: 2, explanation: 'Kata ganti untuk laki-laki tunggal adalah هُوَ (huwa).' },
+            { id: 2, type: 'mc', bab: 'BAB 1. التَّعَارُفُ (PERKENALAN)', question: '2. Perhatikan kata berikut! Penulisan kata tersebut dengan harakat yang benar adalah ....', arabicPrompt: 'اسمها', ttsText: 'Nomor 2. Perhatikan kata Ismuha. Penulisan kata tersebut dengan harakat yang benar adalah: A, Ismuha. B, Ismahu. C, Ismi.', options: ['A. اِسْمُهَا', 'B. اِسْمَهُ', 'C. اِسْمِي'], optionArabic: true, correctIndex: 0, explanation: 'اِسْمُهَا artinya namanya (untuk perempuan).' },
+            { id: 3, type: 'mc', bab: 'BAB 1. التَّعَارُفُ (PERKENALAN)', question: '3. Perhatikan kalimat berikut! Cara membaca tulisan tersebut adalah ....', arabicPrompt: 'اِسْمِي خَالِدٌ', ttsText: 'Nomor 3. Cara membaca tulisan tersebut adalah: A, Ismi Khalid. B, Ismuka Khalid. C, Ismuha Khalid.', options: ['A. Ismi Khalid', 'B. Ismuka Khalid', 'C. Ismuha Khalid'], correctIndex: 0, explanation: 'اِسْمِي خَالِدٌ dibaca "Ismi Khalid" (Namaku Khalid).' },
+            { id: 4, type: 'mc', bab: 'BAB 1. التَّعَارُفُ (PERKENALAN)', question: '4. Berikut ini adalah beberapa nama. Manakah yang bukan nama anak laki-laki (mudzakkar)?', ttsText: 'Nomor 4. Manakah yang bukan nama anak laki-laki mudzakkar? A, Ahmad. B, Fatimah. C, Khalid.', options: ['A. أَحْمَدُ (Ahmad)', 'B. فَاطِمَةُ (Fatimah)', 'C. خَالِدٌ (Khalid)'], correctIndex: 1, explanation: 'فَاطِمَةُ (Fatimah) adalah nama anak perempuan (muannats).' },
+            { id: 5, type: 'mc', bab: 'BAB 1. التَّعَارُفُ (PERKENALAN)', question: '5. Jika kita ingin mengatakan "Namanya Ahmad" untuk teman laki-laki, ungkapan yang tepat adalah ....', ttsText: 'Nomor 5. Ungkapan Namanya Ahmad untuk teman laki-laki adalah: A, Ismuhu Ahmadu. B, Ismuha Ahmadu. C, Ismi Ahmadu.', options: ['A. اِسْمُهُ أَحْمَدُ', 'B. اِسْمُهَا أَحْمَدُ', 'C. اِسْمِي أَحْمَدُ'], optionArabic: true, correctIndex: 0, explanation: 'اِسْمُهُ أَحْمَدُ artinya namanya (laki-laki) Ahmad.' },
+            { id: 6, type: 'mc', bab: 'BAB 1. التَّعَارُفُ (PERKENALAN)', question: '6. Perhatikan pertanyaan berikut! Jawaban yang tepat untuk pertanyaan tersebut adalah ....', arabicPrompt: 'مَا اسْمُكَ؟', ttsText: 'Nomor 6. Pertanyaan Masmuka? Jawaban yang tepat adalah: A, Ismi Fatimah. B, Ismi Khalid. C, Ana Ummi.', options: ['A. اِسْمِي فَاطِمَةُ', 'B. اِسْمِي خَالِدٌ', 'C. أَنَا أُمِّي'], optionArabic: true, correctIndex: 1, explanation: 'مَا اسْمُكَ؟ menanyakan nama laki-laki, dijawab اِسْمِي خَالِدٌ.' },
+            { id: 7, type: 'mc', bab: 'BAB 1. التَّعَارُفُ (PERKENALAN)', svg: 'siswa_belajar', question: '7. Bacalah kalimat berikut! Gambar yang sesuai dengan kalimat tersebut adalah ....', arabicPrompt: 'اِسْمِي عَزِيْزٌ. أَنَا تِلْمِيذٌ.', ttsText: 'Nomor 7. Bacalah kalimat berikut: Ismi Azizun. Ana tilmidzun. Gambar yang sesuai adalah: A, Gambar seorang anak laki-laki yang sedang belajar di sekolah. B, Gambar seorang anak perempuan yang sedang memasak. C, Gambar seorang ibu yang sedang menyapu.', options: ['A. Gambar seorang anak laki-laki yang sedang belajar di sekolah.', 'B. Gambar seorang anak perempuan yang sedang memasak.', 'C. Gambar seorang ibu yang sedang menyapu.'], correctIndex: 0, explanation: '"Ismi Azizun, ana tilmidzun" artinya Namaku Aziz, saya murid laki-laki.' },
+            { id: 8, type: 'mc', bab: 'BAB 1. التَّعَارُفُ (PERKENALAN)', question: '8. Perhatikan jawaban berikut! Pertanyaan yang tepat untuk jawaban tersebut adalah ....', arabicPrompt: 'هُوَ أَحْمَدُ', ttsText: 'Nomor 8. Jawaban Huwa Ahmadu. Pertanyaan yang tepat adalah: A, Man huwa? B, Masmuka? C, Kaifa haluka?', options: ['A. مَنْ هُوَ؟', 'B. مَا اسْمُكَ؟', 'C. كَيْفَ حَالُكَ؟'], optionArabic: true, correctIndex: 0, explanation: 'مَنْ هُوَ؟ (Siapa dia?) dijawab dengan هُوَ أَحْمَدُ (Dia Ahmad).' },
+            { id: 9, type: 'mc', bab: 'BAB 1. التَّعَارُفُ (PERKENALAN)', question: '9. Perhatikan beberapa pasangan kalimat berikut! Pasangan yang benar untuk menanyakan nama anak perempuan adalah ....', ttsText: 'Nomor 9. Pasangan yang benar untuk menanyakan nama anak perempuan adalah: A, Masmuki? Ismi Fatimah. B, Masmuka? Ismi Fatimah. C, Masmuhu? Ismi Fatimah.', options: ['A. مَا اسْمُكِ؟ - اِسْمِي فَاطِمَةُ', 'B. مَا اسْمُكَ؟ - اِسْمِي فَاطِمَةُ', 'C. مَا اسْمُهُ؟ - اِسْمِي فَاطِمَةُ'], optionArabic: true, correctIndex: 0, explanation: 'Untuk perempuan menggunakan harakat kasrah pada kaf: مَا اسْمُكِ؟.' },
+            { id: 10, type: 'mc', bab: 'BAB 1. التَّعَارُفُ (PERKENALAN)', svg: 'ibu_berhijab', question: '10. Perhatikan gambar seorang ibu di atas! Pilihlah tulisan Arab yang tepat sesuai gambar!', ttsText: 'Nomor 10. Perhatikan gambar seorang ibu di atas! Tulisan Arab yang tepat adalah: A, Abi. B, Ummi. C, Akhi.', options: ['A. أَبِي', 'B. أُمِّي', 'C. أَخِي'], optionArabic: true, correctIndex: 1, explanation: 'أُمِّي (Ummi) artinya ibuku.' },
+            { id: 11, type: 'mc', bab: 'BAB 2. أُسْرَتِي (KELUARGAKU)', question: '11. Perhatikan kalimat berikut! Kata yang tepat untuk menyebut ayahku adalah ....', arabicPrompt: 'هُوَ .......', ttsText: 'Nomor 11. Huwa titik-titik. Kata untuk ayahku adalah: A, Abi. B, Ummi. C, Ukhti.', options: ['A. أَبِي', 'B. أُمِّي', 'C. أُخْتِي'], optionArabic: true, correctIndex: 0, explanation: 'أَبِي (Abi) artinya ayahku.' },
+            { id: 12, type: 'mc', bab: 'BAB 2. أُسْرَتِي (KELUARGAKU)', question: '12. Perhatikan frasa berikut! Kata tunjuk yang tepat untuk melengkapi frasa tersebut adalah ....', arabicPrompt: '....... أُمِّي', ttsText: 'Nomor 12. Titik-titik Ummi. Kata tunjuk yang tepat adalah: A, Hadza. B, Hadzihi. C, Huwa.', options: ['A. هَذَا', 'B. هَذِهِ', 'C. هُوَ'], optionArabic: true, correctIndex: 1, explanation: 'أُمِّي (ibuku) adalah muannats (perempuan), sehingga memakai هَذِهِ.' },
+            { id: 13, type: 'mc', bab: 'BAB 2. أُسْرَتِي (KELUARGAKU)', question: '13. Ayah dari ibu kita disebut kakek. Bahasa Arab dari kakek adalah ....', ttsText: 'Nomor 13. Bahasa Arab dari kakek adalah: A, Abun. B, Jaddun. C, Akhun.', options: ['A. أَبٌ', 'B. جَدٌّ', 'C. أَخٌ'], optionArabic: true, correctIndex: 1, explanation: 'جَدٌّ (jaddun) artinya kakek.' },
+            { id: 14, type: 'mc', bab: 'BAB 2. أُسْرَتِي (KELUARGAKU)', question: '14. Kata yang tepat dipasangkan dengan هَذَا adalah ....', arabicPrompt: 'هَذَا .......', ttsText: 'Nomor 14. Kata yang tepat dipasangkan dengan Hadza adalah: A, Ummun. B, Ukhtun. C, Abun.', options: ['A. أُمٌّ', 'B. أُخْتٌ', 'C. أَبٌ'], optionArabic: true, correctIndex: 2, explanation: 'هَذَا digunakan untuk laki-laki (mudzakkar), yaitu أَبٌ (ayah).' },
+            { id: 15, type: 'mc', bab: 'BAB 2. أُسْرَتِي (KELUARGAKU)', question: '15. Perhatikan kata berikut! Harakat pada huruf kedua (ب) adalah ....', arabicPrompt: 'أَبِي', ttsText: 'Nomor 15. Perhatikan kata Abi. Harakat pada huruf kedua yaitu ba adalah: A, Fathah. B, Kasrah. C, Dammah.', options: ['A. Fathah', 'B. Kasrah', 'C. Dammah'], correctIndex: 1, explanation: 'Pada kata أَبِي, huruf ب berharakat Kasrah (bi).' },
+            { id: 16, type: 'mc', bab: 'BAB 2. أُسْرَتِي (KELUARGAKU)', question: '16. Berikut ini yang termasuk anggota keluarga perempuan (muannats) adalah ....', ttsText: 'Nomor 16. Anggota keluarga perempuan muannats adalah: A, Ummun. B, Abun. C, Jaddun.', options: ['A. أُمٌّ', 'B. أَبٌ', 'C. جَدٌّ'], optionArabic: true, correctIndex: 0, explanation: 'أُمٌّ (ibu) termasuk anggota keluarga perempuan (muannats).' },
+            { id: 17, type: 'mc', bab: 'BAB 2. أُسْرَتِي (KELUARGAKU)', question: '17. Kelompok kata yang semuanya termasuk anggota keluarga adalah ....', ttsText: 'Nomor 17. Kelompok kata anggota keluarga adalah: A, Abun, Ummun, Akhun. B, Kitabun, Qalamun, Babun. C, Madrasatun, Baitun, Kursiyyun.', options: ['A. أَبٌ، أُمٌّ، أَخٌ', 'B. كِتَابٌ، قَلَمٌ، بَابٌ', 'C. مَدْرَسَةٌ، بَيْتٌ، كُرْسِيٌّ'], optionArabic: true, correctIndex: 0, explanation: 'أَبٌ (ayah), أُمٌّ (ibu), أَخٌ (saudara laki-laki) semuanya anggota keluarga.' },
+            { id: 18, type: 'mc', bab: 'BAB 2. أُسْرَتِي (KELUARGAKU)', question: '18. Bahasa Arab dari cucu perempuan adalah ....', ttsText: 'Nomor 18. Bahasa Arab dari cucu perempuan adalah: A, Jaddatun. B, Hafidatun. C, Ukhtun.', options: ['A. جَدَّةٌ', 'B. حَفِيدَةٌ', 'C. أُخْتٌ'], optionArabic: true, correctIndex: 1, explanation: 'حَفِيدَةٌ (hafidatun) artinya cucu perempuan.' },
+            { id: 19, type: 'mc', bab: 'BAB 2. أُسْرَتِي (KELUARGAKU)', question: '19. Perhatikan pasangan kata dan artinya berikut! Pasangan kata ganti milik (dhamir muttashil) yang benar adalah ....', ttsText: 'Nomor 19. Pasangan kata ganti milik yang benar adalah: A, Kitabi artinya Bukuku. B, Kitabuhu artinya Bukunya perempuan. C, Kitabuha artinya Bukunya laki-laki.', options: ['A. كِتَابِي = Bukuku', 'B. كِتَابُهُ = Bukunya (perempuan)', 'C. كِتَابُهَا = Bukunya (laki-laki)'], correctIndex: 0, explanation: 'كِتَابِي (Kitabi) artinya Bukuku.' },
+            { id: 20, type: 'mc', bab: 'BAB 2. أُسْرَتِي (KELUARGAKU)', svg: 'kakek_berpeci', question: '20. Perhatikan gambar seorang kakek di atas! Kalimat bahasa Arab yang sesuai dengan gambar tersebut adalah ....', ttsText: 'Nomor 20. Perhatikan gambar seorang kakek di atas! Kalimat yang sesuai adalah: A, Hadza Jaddi. B, Hadzihi Ummi. C, Hadza Akhi.', options: ['A. هَذَا جَدِّي', 'B. هَذِهِ أُمِّي', 'C. هَذَا أَخِي'], optionArabic: true, correctIndex: 0, explanation: 'هَذَا جَدِّي (Hadza jaddi) artinya Ini kakekku.' },
+            {
+                id: 21, type: 'matching', bab: 'BAGIAN B • MENCOCOKKAN ARTI KALIMAT (NO. 21)',
+                question: '21. Mencocokkan arti kalimat: Tariklah garis dari kalimat bahasa Arab ke arti yang tepat!',
+                ttsText: 'Nomor 21. Mencocokkan arti kalimat. Tariklah garis dari kalimat bahasa Arab ke arti yang tepat: Ismi Khalidun, Ismi Fatimatu, dan Ismi Ahmadu.',
+                leftArabic: true,
+                pairs: [
+                    { id: 'm21_1', left: 'اِسْمِي خَالِدٌ', right: 'Namaku Khalid', explanation: 'اِسْمِي خَالِدٌ = Namaku Khalid' },
+                    { id: 'm21_2', left: 'اِسْمِي فَاطِمَةُ', right: 'Namaku Fatimah', explanation: 'اِسْمِي فَاطِمَةُ = Namaku Fatimah' },
+                    { id: 'm21_3', left: 'اِسْمِي أَحْمَدُ', right: 'Namaku Ahmad', explanation: 'اِسْمِي أَحْمَدُ = Namaku Ahmad' }
+                ],
+                explanation: 'Kunci No. 21: اِسْمِي خَالِدٌ = Namaku Khalid, اِسْمِي فَاطِمَةُ = Namaku Fatimah, اِسْمِي أَحْمَدُ = Namaku Ahmad.'
+            },
+            {
+                id: 22, type: 'matching', bab: 'BAGIAN B • MENCOCOKKAN ARTI KATA (NO. 22)',
+                question: '22. Mencocokkan arti kata: Tariklah garis dari ungkapan berikut ke artinya!',
+                ttsText: 'Nomor 22. Mencocokkan arti kata. Tariklah garis dari ungkapan berikut ke artinya: Ismuka, Ismi, dan Ismuhu.',
+                leftArabic: true,
+                pairs: [
+                    { id: 'm22_1', left: 'اِسْمُكَ', right: 'Namamu (laki-laki)', explanation: 'اِسْمُكَ = Namamu (laki-laki)' },
+                    { id: 'm22_2', left: 'اِسْمِي', right: 'Namaku', explanation: 'اِسْمِي = Namaku' },
+                    { id: 'm22_3', left: 'اِسْمُهُ', right: 'Namanya (laki-laki)', explanation: 'اِسْمُهُ = Namanya (laki-laki)' }
+                ],
+                explanation: 'Kunci No. 22: اِسْمُكَ = Namamu (laki-laki), اِسْمِي = Namaku, اِسْمُهُ = Namanya (laki-laki).'
+            },
+            {
+                id: 23, type: 'mc', bab: 'BAGIAN B • MEMILIH FUNGSI KALIMAT (NO. 23)',
+                question: '23. Perhatikan ungkapan berikut! Ungkapan tersebut digunakan untuk ....',
+                arabicPrompt: 'كَيْفَ حَالُكَ؟',
+                ttsText: 'Nomor 23. Ungkapan Kaifa haluka? Digunakan untuk: A, Menanyakan nama. B, Menanyakan kabar. C, Mengucapkan selamat tinggal.',
+                options: ['A. Menanyakan nama', 'B. Menanyakan kabar', 'C. Mengucapkan selamat tinggal'],
+                correctIndex: 1,
+                explanation: 'كَيْفَ حَالُكَ؟ artinya "Bagaimana kabarmu?" untuk menanyakan kabar.'
+            },
+            {
+                id: 24, type: 'checkbox', bab: 'BAGIAN B • MEMILIH ARTI KATA TUNJUK (NO. 24)',
+                question: '24. Perhatikan kata berikut! Berilah tanda centang (✓) pada pernyataan yang benar!',
+                arabicPrompt: 'هَذَا',
+                ttsText: 'Nomor 24. Perhatikan kata Hadza. Berilah tanda centang pada pernyataan yang benar: Artinya ini, digunakan untuk benda atau orang laki-laki mudzakkar, atau digunakan khusus untuk perempuan muannats.',
+                statements: [
+                    { id: 'cb1', text: 'Artinya ini.', isTrue: true },
+                    { id: 'cb2', text: 'Digunakan untuk benda atau orang laki-laki (mudzakkar).', isTrue: true },
+                    { id: 'cb3', text: 'Digunakan khusus untuk perempuan (muannats).', isTrue: false }
+                ],
+                explanation: 'Pernyataan 1 ("Artinya ini.") dan Pernyataan 2 ("Digunakan untuk laki-laki / mudzakkar.") benar.'
+            },
+            {
+                id: 25, type: 'mc', bab: 'BAGIAN B • MEMILIH KALIMAT SESUAI ARTI (NO. 25)',
+                question: '25. "Ini pamanku (saudara laki-laki ayah)." Pilihlah kalimat bahasa Arab yang tepat!',
+                ttsText: 'Nomor 25. Ini pamanku, saudara laki-laki ayah. Kalimat bahasa Arab yang tepat adalah: A, Hadza Ammi. B, Hadzihi Ummi. C, Hadza Jaddi.',
+                options: ['A. هَذَا عَمِّي', 'B. هَذِهِ أُمِّي', 'C. هَذَا جَدِّي'],
+                optionArabic: true,
+                correctIndex: 0,
+                explanation: 'هَذَا عَمِّي (Hadza ammi) artinya Ini pamanku.'
+            }
+        ];
+
+        function getActiveQuestions() {
+            return activeSubjectKey === 'arab' ? QUIZ_QUESTIONS_ARAB : QUIZ_QUESTIONS_BINDO;
+        }
 
         // ==========================================
         // 5. STATE KUIS, TEXT-TO-SPEECH & WEB AUDIO CHIMES
@@ -1320,8 +1567,13 @@
         }
 
         function readActiveQuestionAloud() {
-            const q = QUIZ_QUESTIONS[quizState.currentIndex];
+            const questions = getActiveQuestions();
+            const q = questions[quizState.currentIndex];
             if (!q) return;
+            if (q.ttsText) {
+                speakIndonesian(q.ttsText);
+                return;
+            }
             let text = '';
             if (q.story) text += `Bacalah cerita berikut. ${q.story}. `;
             text += q.question + '. ';
@@ -1393,6 +1645,7 @@
                 avatar: quizState.avatar,
                 score: 0,
                 correctCount: 0,
+                grade100: 0,
                 currentQ: 1,
                 totalQ: 25,
                 status: 'Mengerjakan',
@@ -1417,20 +1670,26 @@
         }
 
         function renderActiveQuestion() {
-            const q = QUIZ_QUESTIONS[quizState.currentIndex];
+            const questions = getActiveQuestions();
+            const q = questions[quizState.currentIndex];
             quizState.isAnswering = true;
             quizState.questionStartTime = Date.now();
 
-            const qNumLabel = q.type === 'matching' ? '21-25' : (quizState.currentIndex + 1);
+            const qNumLabel = (q.type === 'matching' && activeSubjectKey === 'bindo') ? '21-25' : (q.id || (quizState.currentIndex + 1));
             document.getElementById('hud-q-num').textContent = qNumLabel;
             document.getElementById('hud-score').textContent = quizState.score;
             document.getElementById('hud-streak').textContent = quizState.streak;
 
-            const progressPct = (quizState.currentIndex / QUIZ_QUESTIONS.length) * 100;
+            const progressPct = ((quizState.currentIndex + 1) / questions.length) * 100;
             document.getElementById('quiz-progress-bar').style.width = `${Math.max(4, progressPct)}%`;
 
             document.getElementById('q-bab-badge').textContent = q.bab;
-            document.getElementById('q-mode-badge').textContent = q.type === 'mc' ? 'Pilihan Ganda' : 'Tarik Garis (5 Soal)';
+            const modeTextMap = {
+                mc: 'Pilihan Ganda',
+                matching: activeSubjectKey === 'bindo' ? 'Tarik Garis (5 Soal)' : 'Tarik Garis',
+                checkbox: 'Kotak Centang'
+            };
+            document.getElementById('q-mode-badge').textContent = modeTextMap[q.type] || 'Pilihan Ganda';
 
             const svgBox = document.getElementById('q-svg-box');
             if (q.svg && SVG_ILLUSTRATIONS[q.svg]) {
@@ -1449,14 +1708,26 @@
                 storyBox.classList.add('hidden');
             }
 
+            const arabicBox = document.getElementById('q-arabic-box');
+            if (q.arabicPrompt) {
+                document.getElementById('q-arabic-text').textContent = q.arabicPrompt;
+                arabicBox.classList.remove('hidden');
+            } else {
+                arabicBox.classList.add('hidden');
+            }
+
             document.getElementById('q-question-text').innerText = q.question;
             document.getElementById('quiz-feedback-banner').classList.add('hidden');
 
             const mcGrid = document.getElementById('mc-options-grid');
             const matchBox = document.getElementById('matching-game-box');
+            const chkBox = document.getElementById('checkbox-game-box');
+
+            mcGrid.classList.add('hidden');
+            matchBox.classList.add('hidden');
+            chkBox.classList.add('hidden');
 
             if (q.type === 'mc') {
-                matchBox.classList.add('hidden');
                 mcGrid.classList.remove('hidden');
                 mcGrid.innerHTML = '';
 
@@ -1469,18 +1740,46 @@
                 q.options.forEach((opt, idx) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = `option-card btn-3d bg-gradient-to-b ${cardThemes[idx]} border-2 rounded-2xl p-4 sm:p-6 text-left sm:text-center font-extrabold text-lg sm:text-xl text-white shadow-lg flex items-center sm:justify-center gap-3 cursor-pointer`;
+                    btn.className = `option-card btn-3d bg-gradient-to-b ${cardThemes[idx]} border-2 rounded-2xl p-4 sm:p-6 text-left sm:text-center font-extrabold ${q.optionArabic ? 'arabic-text text-2xl sm:text-3xl' : 'text-lg sm:text-xl'} text-white shadow-lg flex items-center sm:justify-center gap-3 cursor-pointer`;
                     btn.innerHTML = `<span>${opt}</span>`;
                     btn.onclick = () => handleSelectMcOption(idx);
                     mcGrid.appendChild(btn);
                 });
             } else if (q.type === 'matching') {
-                mcGrid.classList.add('hidden');
                 matchBox.classList.remove('hidden');
                 setupMatchingBoard(q);
+            } else if (q.type === 'checkbox') {
+                chkBox.classList.remove('hidden');
+                setupCheckboxBoard(q);
             }
 
             setTimeout(() => readActiveQuestionAloud(), 350);
+        }
+
+        function advanceQuizStep() {
+            const questions = getActiveQuestions();
+            const isLast = quizState.currentIndex >= questions.length - 1;
+            const totalBenar = Number((quizState.pgCorrect + quizState.matchCorrect).toFixed(2));
+            const grade100 = Math.round((totalBenar / 25) * 100);
+            const nextQNumber = isLast ? 25 : Math.min(25, (questions[quizState.currentIndex + 1]?.id || (quizState.currentIndex + 2)));
+
+            patchStudentProgressToFirebase(quizState.studentId, {
+                score: quizState.score,
+                correctCount: totalBenar,
+                grade100: grade100,
+                currentQ: nextQNumber,
+                status: isLast ? 'Selesai' : 'Mengerjakan',
+                updatedAt: Date.now()
+            });
+
+            setTimeout(() => {
+                if (!isLast) {
+                    quizState.currentIndex++;
+                    renderActiveQuestion();
+                } else {
+                    completeStudentQuiz();
+                }
+            }, 2000);
         }
 
         function handleSelectMcOption(selectedIdx) {
@@ -1488,7 +1787,7 @@
             quizState.isAnswering = false;
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-            const q = QUIZ_QUESTIONS[quizState.currentIndex];
+            const q = getActiveQuestions()[quizState.currentIndex];
             const isCorrect = selectedIdx === q.correctIndex;
             const elapsed = Math.min(20, (Date.now() - quizState.questionStartTime) / 1000);
 
@@ -1496,9 +1795,9 @@
             btns.forEach((b, idx) => {
                 b.disabled = true;
                 if (idx === q.correctIndex) {
-                    b.className = 'bg-emerald-500 border-4 border-white rounded-2xl p-4 sm:p-6 text-center font-extrabold text-lg sm:text-xl text-white shadow-xl scale-105';
+                    b.className = `bg-emerald-500 border-4 border-white rounded-2xl p-4 sm:p-6 text-center font-extrabold ${q.optionArabic ? 'arabic-text text-2xl sm:text-3xl' : 'text-lg sm:text-xl'} text-white shadow-xl scale-105`;
                 } else if (idx === selectedIdx && !isCorrect) {
-                    b.className = 'bg-rose-600 border-2 border-rose-300 rounded-2xl p-4 sm:p-6 text-center font-extrabold text-lg sm:text-xl text-white opacity-85';
+                    b.className = `bg-rose-600 border-2 border-rose-300 rounded-2xl p-4 sm:p-6 text-center font-extrabold ${q.optionArabic ? 'arabic-text text-2xl sm:text-3xl' : 'text-lg sm:text-xl'} text-white opacity-85`;
                 } else {
                     b.classList.add('opacity-40');
                 }
@@ -1506,7 +1805,11 @@
 
             if (isCorrect) {
                 playChimeSound('correct');
-                quizState.pgCorrect++;
+                if (q.id <= 20) {
+                    quizState.pgCorrect++;
+                } else {
+                    quizState.matchCorrect++;
+                }
                 quizState.streak++;
                 const speedBonus = Math.round((20 - elapsed) * 2.5);
                 const streakBonus = Math.min(50, quizState.streak * 10);
@@ -1521,7 +1824,7 @@
 
             quizState.reviewRecords.push({
                 num: q.id,
-                question: q.question,
+                question: `${q.question} ${q.arabicPrompt || ''}`.trim(),
                 userAnswer: q.options[selectedIdx],
                 correctAnswer: q.options[q.correctIndex],
                 isCorrect: isCorrect,
@@ -1531,20 +1834,7 @@
             document.getElementById('hud-score').textContent = quizState.score;
             document.getElementById('hud-streak').textContent = quizState.streak;
 
-            // PATCH progres ke Firebase secara real-time
-            const nextQNumber = Math.min(25, quizState.currentIndex + 2);
-            patchStudentProgressToFirebase(quizState.studentId, {
-                score: quizState.score,
-                correctCount: quizState.pgCorrect + quizState.matchCorrect,
-                currentQ: nextQNumber,
-                status: 'Mengerjakan',
-                updatedAt: Date.now()
-            });
-
-            setTimeout(() => {
-                quizState.currentIndex++;
-                renderActiveQuestion();
-            }, 1900);
+            advanceQuizStep();
         }
 
         // ==========================================
@@ -1577,10 +1867,14 @@
                     miniSvg = `<div class="w-10 h-10 bg-white rounded-lg p-1 shrink-0">${SVG_ILLUSTRATIONS[pair.svg]}</div>`;
                 }
 
+                const leftLabelHtml = q.leftArabic
+                    ? `<span class="arabic-text text-2xl sm:text-3xl font-bold text-amber-300 flex-1 text-right pr-2">${pair.left}</span>`
+                    : `<span>${pair.left}</span>`;
+
                 leftCard.innerHTML = `
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 flex-1">
                         ${miniSvg}
-                        <span>${pair.left}</span>
+                        ${leftLabelHtml}
                     </div>
                     <span class="w-4 h-4 rounded-full bg-amber-400 border-2 border-indigo-950 shrink-0 shadow"></span>
                 `;
@@ -1727,18 +2021,18 @@
         }
 
         window.addEventListener('resize', () => {
-            if (QUIZ_QUESTIONS[quizState.currentIndex]?.type === 'matching') {
+            if (getActiveQuestions()[quizState.currentIndex]?.type === 'matching') {
                 renderSvgConnections(!quizState.isAnswering);
             }
         });
 
         async function evaluateMatchingLines() {
             if (!quizState.isAnswering) return;
-            const q = QUIZ_QUESTIONS[quizState.currentIndex];
+            const q = getActiveQuestions()[quizState.currentIndex];
 
             if (Object.keys(quizState.connections).length < q.pairs.length) {
-                showQuizFeedback(false, '⚠️ Belum Lengkap!', 'Hubungkan semua 5 soal di sebelah kiri dengan pasangan di kanan terlebih dahulu.');
-                speakIndonesian('Hubungkan semua lima soal di sebelah kiri terlebih dahulu.');
+                showQuizFeedback(false, '⚠️ Belum Lengkap!', `Hubungkan semua ${q.pairs.length} soal di sebelah kiri dengan pasangan di kanan terlebih dahulu.`);
+                speakIndonesian('Hubungkan semua soal di sebelah kiri terlebih dahulu.');
                 return;
             }
 
@@ -1749,48 +2043,145 @@
             renderSvgConnections(true);
 
             let rightCount = 0;
+            const userPairsSummary = [];
+            const rightPairsSummary = [];
+
             q.pairs.forEach((pair, idx) => {
                 const chosenRight = quizState.connections[pair.id];
                 const ok = chosenRight === pair.id;
                 if (ok) rightCount++;
 
                 const chosenObj = q.pairs.find(p => p.id === chosenRight);
-                quizState.reviewRecords.push({
-                    num: 21 + idx,
-                    question: pair.left,
-                    userAnswer: chosenObj ? chosenObj.right : '-',
-                    correctAnswer: pair.right,
-                    isCorrect: ok,
-                    explanation: pair.explanation
-                });
+                if (activeSubjectKey === 'bindo') {
+                    quizState.reviewRecords.push({
+                        num: 21 + idx,
+                        question: pair.left,
+                        userAnswer: chosenObj ? chosenObj.right : '-',
+                        correctAnswer: pair.right,
+                        isCorrect: ok,
+                        explanation: pair.explanation
+                    });
+                } else {
+                    userPairsSummary.push(`${pair.left} → ${chosenObj ? chosenObj.right : '-'}`);
+                    rightPairsSummary.push(`${pair.left} → ${pair.right}`);
+                }
             });
 
-            quizState.matchCorrect = rightCount;
-            const earned = rightCount * 140;
+            if (activeSubjectKey === 'bindo') {
+                quizState.matchCorrect = rightCount;
+            } else {
+                // Bahasa Arab No. 21 & 22 masing-masing berbobot 1 soal (proporsional)
+                quizState.matchCorrect += Number((rightCount / q.pairs.length).toFixed(2));
+                quizState.reviewRecords.push({
+                    num: q.id,
+                    question: q.question,
+                    userAnswer: userPairsSummary.join(' | '),
+                    correctAnswer: rightPairsSummary.join(' | '),
+                    isCorrect: rightCount === q.pairs.length,
+                    explanation: q.explanation
+                });
+            }
+
+            const earned = rightCount * (activeSubjectKey === 'bindo' ? 140 : 60);
             quizState.score += earned;
 
             if (rightCount === q.pairs.length) {
                 playChimeSound('correct');
-                showQuizFeedback(true, `🎉 Luar Biasa! Semua 5 Garis Cocok! (+${earned} Poin)`, q.explanation);
+                showQuizFeedback(true, `🎉 Luar Biasa! Semua ${q.pairs.length} Garis Cocok! (+${earned} Poin)`, q.explanation);
             } else {
-                playChimeSound(rightCount >= 3 ? 'correct' : 'wrong');
-                showQuizFeedback(rightCount >= 3, `✨ Kamu mencocokkan ${rightCount} dari 5 pasangan dengan benar! (+${earned} Poin)`, 'Garis hijau artinya benar, garis merah kurang tepat.');
+                playChimeSound(rightCount >= 2 ? 'correct' : 'wrong');
+                showQuizFeedback(rightCount >= 2, `✨ Kamu mencocokkan ${rightCount} dari ${q.pairs.length} pasangan dengan benar! (+${earned} Poin)`, 'Garis hijau artinya benar, garis merah kurang tepat.');
             }
 
             document.getElementById('hud-score').textContent = quizState.score;
 
-            // PATCH status SELESAI ke Firebase
-            await patchStudentProgressToFirebase(quizState.studentId, {
-                score: quizState.score,
-                correctCount: quizState.pgCorrect + quizState.matchCorrect,
-                currentQ: 25,
-                status: 'Selesai',
-                updatedAt: Date.now()
+            advanceQuizStep();
+        }
+
+        // Kotak Centang Multi-Pilih (Bahasa Arab No. 24)
+        function setupCheckboxBoard(q) {
+            const container = document.getElementById('checkbox-options-container');
+            document.getElementById('btn-check-checkbox').disabled = false;
+            container.innerHTML = '';
+
+            q.statements.forEach(st => {
+                const label = document.createElement('label');
+                label.className = 'chk-item-row flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-indigo-900/80 hover:bg-indigo-800 border-2 border-indigo-400/40 cursor-pointer transition';
+                label.innerHTML = `
+                    <input type="checkbox" value="${st.id}" class="w-5 h-5 accent-emerald-500 rounded cursor-pointer shrink-0">
+                    <span class="font-extrabold text-sm sm:text-base text-white">${st.text}</span>
+                `;
+                container.appendChild(label);
+            });
+        }
+
+        function evaluateCheckboxQuestion() {
+            if (!quizState.isAnswering) return;
+            const q = getActiveQuestions()[quizState.currentIndex];
+            const checkedIds = Array.from(document.querySelectorAll('#checkbox-options-container input:checked')).map(el => el.value);
+
+            if (checkedIds.length === 0) {
+                showQuizFeedback(false, '⚠️ Pilih Minimal Satu!', 'Berilah tanda centang (✓) pada pernyataan yang benar tentang kata هَذَا.');
+                return;
+            }
+
+            quizState.isAnswering = false;
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('btn-check-checkbox').disabled = true;
+
+            let matchedStatements = 0;
+            const userSelectedTexts = [];
+            const trueTexts = [];
+
+            document.querySelectorAll('#checkbox-options-container .chk-item-row').forEach((row, idx) => {
+                const st = q.statements[idx];
+                const inp = row.querySelector('input');
+                inp.disabled = true;
+                const isChecked = inp.checked;
+
+                if (isChecked) userSelectedTexts.push(st.text);
+                if (st.isTrue) trueTexts.push(st.text);
+                if (isChecked === st.isTrue) matchedStatements++;
+
+                if (st.isTrue) {
+                    row.className = 'flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-emerald-950/90 border-2 border-emerald-400';
+                } else if (isChecked && !st.isTrue) {
+                    row.className = 'flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-rose-950/90 border-2 border-rose-400';
+                } else {
+                    row.classList.add('opacity-50');
+                }
             });
 
-            setTimeout(() => {
-                completeStudentQuiz();
-            }, 2600);
+            const isAllRight = (checkedIds.length === 2 && checkedIds.includes('cb1') && checkedIds.includes('cb2'));
+            const earnedPart = isAllRight ? 1 : Number((matchedStatements / q.statements.length).toFixed(2));
+            quizState.matchCorrect += earnedPart;
+
+            const gamePts = isAllRight ? 160 : 80;
+            quizState.score += gamePts;
+
+            if (isAllRight) {
+                playChimeSound('correct');
+                quizState.streak++;
+                showQuizFeedback(true, `🎉 Tepat Sekali! (+${gamePts} Poin)`, q.explanation);
+            } else {
+                playChimeSound('wrong');
+                quizState.streak = 0;
+                showQuizFeedback(false, `💡 Hampir Tepat (+${gamePts} Poin)`, q.explanation);
+            }
+
+            quizState.reviewRecords.push({
+                num: q.id,
+                question: `${q.question} (${q.arabicPrompt})`,
+                userAnswer: userSelectedTexts.join(' & ') || '-',
+                correctAnswer: trueTexts.join(' & '),
+                isCorrect: isAllRight,
+                explanation: q.explanation
+            });
+
+            document.getElementById('hud-score').textContent = quizState.score;
+            document.getElementById('hud-streak').textContent = quizState.streak;
+
+            advanceQuizStep();
         }
 
         function showQuizFeedback(isOk, title, desc) {
@@ -1814,13 +2205,14 @@
             document.getElementById('quiz-play').classList.remove('flex');
             document.getElementById('quiz-result').classList.remove('hidden');
 
+            const matchDisplay = Number(quizState.matchCorrect.toFixed(1));
             const totalBenar = quizState.pgCorrect + quizState.matchCorrect;
             const nilai100 = Math.round((totalBenar / 25) * 100);
 
             document.getElementById('res-student-name').textContent = quizState.name;
             document.getElementById('res-final-score').textContent = quizState.score;
             document.getElementById('res-pg-score').textContent = `${quizState.pgCorrect}/20`;
-            document.getElementById('res-match-score').textContent = `${quizState.matchCorrect}/5`;
+            document.getElementById('res-match-score').textContent = `${matchDisplay}/5`;
             document.getElementById('res-grade-100').textContent = nilai100;
 
             renderLivePodium();
@@ -1965,7 +2357,8 @@
 
             let sumGrade = 0;
             liveStudentsData.forEach(s => {
-                sumGrade += Math.round(((s.correctCount || 0) / 25) * 100);
+                const g = typeof s.grade100 === 'number' ? s.grade100 : Math.round(((s.correctCount || 0) / 25) * 100);
+                sumGrade += g;
             });
             const avgGrade = total > 0 ? Math.round(sumGrade / total) : 0;
 
@@ -1987,8 +2380,8 @@
 
             tbody.innerHTML = '';
             liveStudentsData.forEach((st, idx) => {
-                const correctCount = st.correctCount || 0;
-                const grade100 = Math.round((correctCount / 25) * 100);
+                const correctCount = Number((st.correctCount || 0).toFixed(1));
+                const grade100 = typeof st.grade100 === 'number' ? st.grade100 : Math.round((correctCount / 25) * 100);
                 const curQ = st.currentQ || 1;
                 const progPct = st.status === 'Selesai' ? 100 : Math.min(96, Math.round((curQ / 25) * 100));
 
@@ -2028,8 +2421,8 @@
             }
             const headers = ['Peringkat', 'Nama Siswa', 'Kelas / Madrasah', 'Soal Terakhir', 'Jawaban Benar', 'Nilai (0-100)', 'Skor Game', 'Status'];
             const rows = liveStudentsData.map((st, idx) => {
-                const correctCount = st.correctCount || 0;
-                const grade100 = Math.round((correctCount / 25) * 100);
+                const correctCount = Number((st.correctCount || 0).toFixed(1));
+                const grade100 = typeof st.grade100 === 'number' ? st.grade100 : Math.round((correctCount / 25) * 100);
                 return [
                     idx + 1,
                     `"${(st.name || '').replace(/"/g, '""')}"`,
@@ -2047,7 +2440,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = `Rekap_Nilai_ASAS_BI_Kelas1_AlmaBimbel_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.download = `Rekap_Nilai_ASAS_${SUBJECT_META[activeSubjectKey].shortTitle.replace(/\s+/g, '_')}_Kelas1_AlmaBimbel_${new Date().toISOString().slice(0, 10)}.csv`;
             link.click();
             URL.revokeObjectURL(url);
             showToast('📥 Rekap nilai Excel (CSV) berhasil diunduh!');
@@ -2064,7 +2457,7 @@
         async function executeFirebaseReset() {
             closeResetConfirmModal();
             try {
-                const res = await fetch(FIREBASE_URL, { method: 'DELETE' });
+                const res = await fetch(getActiveFirebaseUrl(), { method: 'DELETE' });
                 if (res.ok) {
                     liveStudentsData = [];
                     renderLobbyActivePreview();
