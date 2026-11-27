@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alma Bimbel - Portofolio & Arena Game Kuis ASAS MI Jepara 2026/2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk efek suara game interaktif -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Canvas Confetti untuk perayaan hasil kuis -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Animasi melayang lembut */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+        /* Tombol 3D ala Quizizz / Game */
+        .btn-3d {
+            transition: all 0.1s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+        }
+        .option-card {
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+        }
+        .option-card:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.01);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.08);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.45);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- =========================================================================
+         MODE 1: WEBSITE PORTOFOLIO PROFESIONAL ALMA BIMBEL
+    ========================================================================== -->
+    <div id="portfolio-view" class="block">
+
+        <!-- NAVBAR UTAMA DENGAN SUB-MENU KUMPULAN SOAL & SWITCHER GAME -->
+        <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <!-- Brand Alma Bimbel -->
+                    <a href="#beranda" class="flex items-center gap-3 group">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white font-heading font-extrabold text-xl shadow-md group-hover:scale-105 transition">
+                            AB
+                        </div>
+                        <div>
+                            <span class="font-heading font-extrabold text-xl text-slate-900 tracking-tight block leading-none">
+                                Alma <span class="text-emerald-600">Bimbel</span>
+                            </span>
+                            <span class="text-[11px] font-bold text-slate-500 block mt-0.5">Pancur, Mayong • Kab. Jepara</span>
+                        </div>
+                    </a>
+
+                    <!-- Navigasi Desktop -->
+                    <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-600">
+                        <a href="#beranda" class="hover:text-emerald-600 transition">Beranda</a>
+                        <a href="#tentang" class="hover:text-emerald-600 transition">Tentang Kami</a>
+                        <a href="#program" class="hover:text-emerald-600 transition">Program Belajar</a>
+
+                        <!-- Sub-Menu Dropdown: Kumpulan Soal-Soal -->
+                        <div class="relative group">
+                            <button type="button" class="flex items-center gap-1.5 text-emerald-800 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl hover:bg-emerald-100 transition">
+                                <span>📚 Kumpulan Soal-Soal</span>
+                                <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="absolute left-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-100 p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0">
+                                <button type="button" onclick="launchGameArena()" class="w-full text-left flex items-start gap-3 p-3 rounded-xl bg-amber-50/80 hover:bg-amber-100/80 transition mb-1">
+                                    <span class="text-xl">🎮</span>
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-xs">Game ASAS B. Indonesia Kelas 1 MI</p>
+                                        <p class="text-[11px] text-amber-800 font-semibold">TA 2026/2027 • Audio + Tarik Garis</p>
+                                    </div>
+                                </button>
+                                <a href="#bank-soal" onclick="filterBankSoal('mi-kelas1')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50 transition">
+                                    <span class="text-xl">🕌</span>
+                                    <div>
+                                        <p class="font-bold text-slate-800 text-xs">Bank Soal MI Kelas 1 (Jepara)</p>
+                                        <p class="text-[11px] text-slate-500">Matematika, Akidah Akhlak & Bahasa</p>
+                                    </div>
+                                </a>
+                                <a href="#bank-soal" onclick="filterBankSoal('sd-mi-atas')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50 transition">
+                                    <span class="text-xl">📐</span>
+                                    <div>
+                                        <p class="font-bold text-slate-800 text-xs">Bank Soal SD/MI Kelas 4–6</p>
+                                        <p class="text-[11px] text-slate-500">Persiapan Asesmen Madrasah & IPAS</p>
+                                    </div>
+                                </a>
+                                <a href="#bank-soal" onclick="filterBankSoal('calistung')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50 transition">
+                                    <span class="text-xl">✏️</span>
+                                    <div>
+                                        <p class="font-bold text-slate-800 text-xs">Lembar Latihan Calistung</p>
+                                        <p class="text-[11px] text-slate-500">Membaca, menulis & berhitung dasar</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <a href="#kontak" class="hover:text-emerald-600 transition">Kontak</a>
+                    </nav>
+
+                    <!-- Tombol Pintas Buka Arena Game Kuis -->
+                    <div class="hidden sm:flex items-center gap-2.5">
+                        <button type="button" onclick="launchGameArena()"
+                                class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs sm:text-sm shadow-md shadow-amber-500/25 flex items-center gap-1.5 transition transform hover:-translate-y-0.5 cursor-pointer">
+                            <span>🎮 Buka Arena Game Kuis</span>
+                        </button>
+                    </div>
+
+                    <!-- Tombol Hamburger Mobile -->
+                    <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Mobile -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+                <button type="button" onclick="toggleMobileMenu(); launchGameArena();"
+                        class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-heading font-extrabold text-sm text-center shadow">
+                    🎮 Buka Arena Game Kuis ASAS MI (2026/2027)
+                </button>
+                <a href="#beranda" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">Beranda</a>
+                <a href="#tentang" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">Tentang Kami</a>
+                <a href="#program" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">Program Belajar</a>
+                <div class="bg-emerald-50 rounded-2xl p-3 space-y-1">
+                    <p class="px-2 py-1 text-xs font-extrabold uppercase text-emerald-800">📚 Kumpulan Soal-Soal</p>
+                    <a href="#bank-soal" onclick="filterBankSoal('semua'); toggleMobileMenu();" class="block px-3 py-1.5 rounded-xl text-sm font-bold text-slate-700">• Semua Kumpulan Soal</a>
+                    <a href="#bank-soal" onclick="filterBankSoal('mi-kelas1'); toggleMobileMenu();" class="block px-3 py-1.5 rounded-xl text-sm font-bold text-slate-700">• MI Kelas 1 (TA 2026/2027)</a>
+                    <a href="#bank-soal" onclick="filterBankSoal('sd-mi-atas'); toggleMobileMenu();" class="block px-3 py-1.5 rounded-xl text-sm font-bold text-slate-700">• SD/MI Kelas 4–6</a>
+                    <a href="#bank-soal" onclick="filterBankSoal('calistung'); toggleMobileMenu();" class="block px-3 py-1.5 rounded-xl text-sm font-bold text-slate-700">• Latihan Calistung</a>
+                </div>
+                <a href="#kontak" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">Lokasi & WhatsApp</a>
+            </div>
+        </header>
+
+        <!-- HERO SECTION PORTOFOLIO ALMA BIMBEL -->
+        <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-bold">
+                            <span>📍 Pancur Kajok Rt. 13 Rw. 03 Kec. Mayong Kab. Jepara</span>
+                        </div>
+
+                        <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight">
+                            Bimbingan Belajar Ramah Anak & Berprestasi <span class="text-amber-400">Alma Bimbel</span>
+                        </h1>
+
+                        <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Pendampingan belajar terarah untuk siswa PAUD, TK, SD, dan Madrasah Ibtidaiyah (MI) di Kecamatan Mayong, Kabupaten Jepara. Dilengkapi Arena Game Kuis Interaktif persiapan ASAS 2026/2027!
+                        </p>
+
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                            <button type="button" onclick="launchGameArena()"
+                                    class="px-7 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-base shadow-xl shadow-amber-400/25 transition transform hover:-translate-y-0.5 cursor-pointer">
+                                🎮 Coba Game Kuis ASAS MI
+                            </button>
+                            <a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel%20Mayong,%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20les%20belajar." target="_blank" rel="noopener noreferrer"
+                               class="px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/30 text-white font-heading font-bold text-base shadow-lg transition">
+                                💬 WhatsApp: 0855-3633-2320
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
+                            <div>
+                                <p class="font-heading font-extrabold text-2xl sm:text-3xl text-amber-400">Maks. 6</p>
+                                <p class="text-xs text-slate-300">Siswa Per Kelas Kecil</p>
+                            </div>
+                            <div>
+                                <p class="font-heading font-extrabold text-2xl sm:text-3xl text-emerald-400">SD & MI</p>
+                                <p class="text-xs text-slate-300">Selaras Kurikulum Jepara</p>
+                            </div>
+                            <div>
+                                <p class="font-heading font-extrabold text-2xl sm:text-3xl text-sky-400">Audio</p>
+                                <p class="text-xs text-slate-300">Kuis Pembaca Soal Aktif</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Identitas Lembaga -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl animate-float-slow">
+                            <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-lg space-y-5">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold">
+                                            🏫
+                                        </div>
+                                        <div>
+                                            <h3 class="font-heading font-extrabold text-lg text-slate-900">Alma Bimbel</h3>
+                                            <p class="text-xs text-emerald-600 font-bold">Bimbingan Belajar Mayong - Jepara</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Terbuka</span>
+                                </div>
+
+                                <div class="space-y-3.5 text-sm">
+                                    <div class="flex items-start gap-3">
+                                        <span class="text-lg">📍</span>
+                                        <div>
+                                            <p class="font-extrabold text-slate-700">Alamat Lengkap:</p>
+                                            <p class="text-slate-600 text-xs leading-relaxed">Pancur Kajok Rt. 13 Rw. 03, Kec. Mayong, Kab. Jepara</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <span class="text-lg">📱</span>
+                                        <div>
+                                            <p class="font-extrabold text-slate-700">Nomor WhatsApp Resmi:</p>
+                                            <p class="text-emerald-700 font-extrabold text-base">085536332320</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <span class="text-lg">🎯</span>
+                                        <div>
+                                            <p class="font-extrabold text-slate-700">Fokus Layanan:</p>
+                                            <p class="text-slate-600 text-xs">Calistung, Pendampingan Tugas SD/MI & Persiapan ASAS</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2 flex flex-col gap-2">
+                                    <a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel,%20saya%20ingin%20konsultasi%20jadwal%20les%20anak%20saya." target="_blank" rel="noopener noreferrer"
+                                       class="block w-full text-center py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+                                        Konsultasi via WhatsApp →
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENTANG KAMI & KEUNGGULAN -->
+        <section id="tentang" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-emerald-600 font-extrabold text-xs uppercase tracking-widest">Profil & Keunggulan</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">
+                    Mengapa Orang Tua Mempercayakan Putra-Putrinya ke Alma Bimbel?
+                </h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Berlokasi di Pancur Kajok Rt. 13 Rw. 03 Kec. Mayong Kab. Jepara, kami menghadirkan suasana belajar yang hangat, sabar, dan terstruktur agar anak senang belajar setiap hari.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-4">👨‍👩‍👧‍👦</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Kelas Kecil (Maks. 6 Siswa)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Setiap siswa mendapat perhatian penuh dari pembimbing sehingga kesulitan belajar cepat teratasi.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4">🕌</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Kuasai Materi SD & MI</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Mendampingi pelajaran umum maupun rumpun Madrasah Ibtidaiyah (Fiqih, Akidah Akhlak, Al-Qur'an Hadits, Bahasa Arab).</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-4">🎮</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Latihan Soal Digital Interaktif</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Dilengkapi kuis bersuara dan permainan mencocokkan garis agar siswa kelas 1 sekalipun mudah berlatih.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">📱</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Komunikasi Wali Murid</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Hasil latihan dan perkembangan membaca/berhitung anak dilaporkan secara berkala melalui WhatsApp.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRAM BELAJAR -->
+        <section id="program" class="py-16 bg-slate-100/90 border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-emerald-600 font-extrabold text-xs uppercase tracking-widest">Layanan Bimbingan</span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">Program Belajar Alma Bimbel</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">PAUD / TK / Kelas 1</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 mt-4 mb-2">Pendampingan Calistung</h3>
+                            <p class="text-slate-600 text-sm mb-5">Belajar membaca suku kata, menulis rapi, dan berhitung dasar dengan pendekatan sabar dan ceria.</p>
+                            <ul class="space-y-2 text-sm text-slate-700 mb-6">
+                                <li>✅ Pengenalan huruf vokal & konsonan</li>
+                                <li>✅ Membaca lancar tanpa mengeja kaku</li>
+                                <li>✅ Penjumlahan & pengurangan dasar</li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel,%20saya%20ingin%20info%20Program%20Calistung." target="_blank" rel="noopener noreferrer"
+                           class="block w-full text-center py-3 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-sm transition">
+                            Daftar Kelas Calistung
+                        </a>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-7 border-2 border-emerald-500 shadow-xl relative flex flex-col justify-between">
+                        <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow">
+                            ⭐ Program Unggulan
+                        </div>
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Kelas 1 – 3 SD / MI</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 mt-4 mb-2">Bimbingan Harian & Persiapan ASAS</h3>
+                            <p class="text-slate-600 text-sm mb-5">Pendampingan PR sekolah harian serta latihan soal intensif menghadapi ASAS Madrasah Ibtidaiyah.</p>
+                            <ul class="space-y-2 text-sm text-slate-700 mb-6">
+                                <li>✅ Bahasa Indonesia, Matematika & Pancasila</li>
+                                <li>✅ Mapel PAI Madrasah Ibtidaiyah</li>
+                                <li>✅ Akses penuh Game Kuis ASAS Interaktif</li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel,%20saya%20ingin%20mendaftarkan%20anak%20di%20Program%20Harian%20SD/MI." target="_blank" rel="noopener noreferrer"
+                           class="block w-full text-center py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
+                            Daftar Program Harian
+                        </a>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">Kelas 4 – 6 SD / MI</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 mt-4 mb-2">Pemantapan Asesmen Madrasah</h3>
+                            <p class="text-slate-600 text-sm mb-5">Bedah kisi-kisi ujian akhir, penguatan literasi membaca, dan logika matematika untuk kelas atas.</p>
+                            <ul class="space-y-2 text-sm text-slate-700 mb-6">
+                                <li>✅ Matematika, IPAS & Bahasa Indonesia</li>
+                                <li>✅ Latihan Try Out Asesmen Kab. Jepara</li>
+                                <li>✅ Pembahasan soal bertahap hingga paham</li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel,%20saya%20ingin%20info%20Program%20Kelas%204-6%20SD/MI." target="_blank" rel="noopener noreferrer"
+                           class="block w-full text-center py-3 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-sm transition">
+                            Daftar Kelas Atas
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUB-MENU KUMPULAN SOAL-SOAL -->
+        <section id="bank-soal" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider mb-2">
+                        📚 Sub-Menu Bank Soal & Latihan Online
+                    </span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
+                        Kumpulan Soal-Soal Alma Bimbel
+                    </h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+                        Pilih paket soal di bawah ini. Klik <b>"Mulai Game Kuis (Full Arena)"</b> untuk langsung mengerjakan soal ASAS Bahasa Indonesia lengkap dengan suara pembaca soal dan game tarik garis!
+                    </p>
+                </div>
+
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="filterBankSoal('semua')" data-cat="semua" class="soal-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow transition cursor-pointer">
+                        Semua Soal
+                    </button>
+                    <button type="button" onclick="filterBankSoal('mi-kelas1')" data-cat="mi-kelas1" class="soal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+                        MI Kelas 1 (2026/2027)
+                    </button>
+                    <button type="button" onclick="filterBankSoal('sd-mi-atas')" data-cat="sd-mi-atas" class="soal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+                        SD/MI Kelas 4–6
+                    </button>
+                    <button type="button" onclick="filterBankSoal('calistung')" data-cat="calistung" class="soal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+                        Calistung
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Soal -->
+            <div id="soal-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dirender melalui JS -->
+            </div>
+        </section>
+
+        <!-- KONTAK & FORMULIR PENDAFTARAN CEPAT WHATSAPP -->
+        <section id="kontak" class="py-16 bg-slate-100/80 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <div class="lg:col-span-6 p-8 sm:p-12 bg-gradient-to-br from-emerald-800 to-teal-950 text-white flex flex-col justify-between">
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-white/15 text-emerald-200 text-xs font-extrabold">Kontak & Alamat Resmi</span>
+                                <h2 class="font-heading font-extrabold text-3xl mt-4 mb-3">Bergabung Bersama Alma Bimbel</h2>
+                                <p class="text-emerald-100 text-sm leading-relaxed mb-8">
+                                    Kami siap membantu putra-putri Anda belajar dengan lebih percaya diri. Hubungi kami langsung melalui WhatsApp atau kunjungi tempat belajar kami.
+                                </p>
+
+                                <div class="space-y-5">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-xl shrink-0">🏫</div>
+                                        <div>
+                                            <p class="text-xs text-emerald-300 font-bold uppercase">Nama Lembaga</p>
+                                            <p class="font-extrabold text-lg">Alma Bimbel</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-xl shrink-0">📍</div>
+                                        <div>
+                                            <p class="text-xs text-emerald-300 font-bold uppercase">Alamat</p>
+                                            <p class="font-bold text-base">Pancur Kajok Rt. 13 Rw. 03 Kec. Mayong Kab. Jepara</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-xl shrink-0">📱</div>
+                                        <div>
+                                            <p class="text-xs text-emerald-300 font-bold uppercase">No. WhatsApp</p>
+                                            <a href="https://wa.me/6285536332320" target="_blank" rel="noopener noreferrer" class="font-extrabold text-xl text-amber-300 hover:underline">
+                                                085536332320
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-10 pt-6 border-t border-white/15">
+                                <a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel,%20saya%20ingin%20mendaftarkan%20anak%20saya." target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-sm shadow-lg transition">
+                                    💬 Chat WhatsApp Sekarang
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 p-8 sm:p-12">
+                            <h3 class="font-heading font-extrabold text-2xl text-slate-900 mb-2">Formulir Pendaftaran Cepat</h3>
+                            <p class="text-slate-500 text-sm mb-6">Isi data singkat di bawah ini, pesan terformat akan langsung terbuka di WhatsApp Alma Bimbel.</p>
+
+                            <form onsubmit="sendQuickWaForm(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1.5">Nama Orang Tua / Wali</label>
+                                    <input type="text" id="wa-parent" required placeholder="Contoh: Ibu Siti Aminah"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:outline-none text-sm font-semibold">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1.5">Nama Siswa</label>
+                                        <input type="text" id="wa-student" required placeholder="Contoh: Ahmad Zaki"
+                                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:outline-none text-sm font-semibold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1.5">Jenjang / Kelas</label>
+                                        <select id="wa-grade" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:outline-none text-sm font-semibold bg-white">
+                                            <option value="PAUD / TK (Calistung)">PAUD / TK (Calistung)</option>
+                                            <option value="Kelas 1 - 3 SD/MI" selected>Kelas 1 – 3 SD / MI</option>
+                                            <option value="Kelas 4 - 6 SD/MI">Kelas 4 – 6 SD / MI</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1.5">Catatan / Program Pilihan</label>
+                                    <textarea id="wa-note" rows="3" placeholder="Contoh: Ingin ikut bimbingan persiapan ASAS MI..."
+                                              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:outline-none text-sm font-semibold"></textarea>
+                                </div>
+                                <button type="submit"
+                                        class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-extrabold text-base shadow-md transition cursor-pointer">
+                                    Kirim Pendaftaran ke WhatsApp 🚀
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER & PANDUAN SINGKAT BERBAGI LINK -->
+        <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-extrabold uppercase text-amber-400 mb-1">💡 Info Online & Berbagi Link ke Siswa</p>
+                        <p class="text-xs sm:text-sm text-slate-300">
+                            Simpan halaman ini sebagai <code class="bg-slate-800 px-1.5 py-0.5 rounded text-emerald-300">index.html</code> dan unggah gratis ke <b>Netlify Drop</b> atau <b>Vercel</b>. Anda juga dapat langsung menyalin tautan halaman ini untuk dibagikan ke grup WhatsApp wali murid.
+                        </p>
+                    </div>
+                    <button type="button" onclick="copyCurrentPageLink()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shrink-0 transition cursor-pointer">
+                        📋 Salin Link Website
+                    </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm pt-4 border-t border-slate-800/80">
+                    <div class="text-center sm:text-left">
+                        <p class="font-heading font-extrabold text-white text-base">Alma Bimbel</p>
+                        <p>Pancur Kajok Rt. 13 Rw. 03 Kec. Mayong Kab. Jepara • WhatsApp: 085536332320</p>
+                    </div>
+                    <p>© 2026 Alma Bimbel Jepara. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating WhatsApp Button -->
+        <a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel,%20saya%20ingin%20bertanya%20tentang%20bimbel." target="_blank" rel="noopener noreferrer"
+           title="Chat WhatsApp Alma Bimbel"
+           class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center text-2xl transition transform hover:scale-110">
+            💬
+        </a>
+    </div>
+
+
+    <!-- =========================================================================
+         MODE 2: ARENA GAME KUIS INTERAKTIF ASAS BAHASA INDONESIA KELAS I MI (2026/2027)
+    ========================================================================== -->
+    <div id="game-arena-view" class="hidden min-h-screen flex-col text-white select-none" style="background: radial-gradient(circle at top left, #2e1065, #1e1b4b, #0f172a);">
+
+        <!-- Header Arena Game -->
+        <header class="w-full bg-indigo-950/90 backdrop-blur-md border-b border-indigo-500/30 px-4 py-3 sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="returnToPortfolio()"
+                            class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                        <span>🏠 Kembali ke Portofolio Alma Bimbel</span>
+                    </button>
+                    <div class="hidden sm:block">
+                        <h1 class="text-sm sm:text-base font-heading font-extrabold text-amber-300 leading-tight">Arena Game ASAS B. Indonesia Kelas I MI</h1>
+                        <p class="text-[11px] text-indigo-200">Alma Bimbel Mayong • Kab. Jepara TA 2026/2027</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span id="room-code-badge" class="hidden md:inline-flex items-center gap-1.5 bg-emerald-950/90 border border-emerald-500/40 px-3 py-1.5 rounded-full text-xs text-emerald-300 font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Ruang: <span id="active-room-label">JEPARA2026</span></span>
+                    </span>
+                    <button type="button" id="toggle-sound" onclick="toggleAudio()" class="p-2.5 rounded-xl bg-indigo-800/80 hover:bg-indigo-700 text-amber-300 border border-indigo-500/30 transition cursor-pointer" title="Aktifkan/Matikan Suara">
+                        🔊
+                    </button>
+                    <button type="button" onclick="toggleMobileLeaderboard()" class="lg:hidden px-3 py-2 rounded-xl bg-amber-400 text-indigo-950 font-extrabold text-xs shadow cursor-pointer">
+                        🏆 Peringkat
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Kontainer Utama Game + Live Leaderboard -->
+        <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 flex flex-col lg:flex-row gap-6">
+
+            <!-- AREA KIRI: LOBBY, GAMEPLAY, HASIL AKHIR -->
+            <div class="flex-1 flex flex-col">
+
+                <!-- 1. LOBBY SISWA -->
+                <section id="screen-lobby" class="bg-indigo-900/55 backdrop-blur-lg border border-indigo-400/25 rounded-3xl p-6 sm:p-8 shadow-2xl my-auto">
+                    <div class="text-center max-w-xl mx-auto">
+                        <div class="inline-block px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 font-extrabold text-xs sm:text-sm mb-3">
+                            ✨ ARENA LATIHAN ASAS MADRASAH IBTIDAIYAH ✨
+                        </div>
+                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-white mb-2">Siap Juara ASAS Bahasa Indonesia?</h2>
+                        <p class="text-indigo-200 text-sm mb-6">
+                            Dilengkapi <b>Suara Pembaca Soal Otomatis</b>, 20 Soal Pilihan Ganda, dan <b>Game Menarik Garis</b> untuk soal nomor 21–25!
+                        </p>
+
+                        <form id="join-form" onsubmit="handleStartQuiz(event)" class="space-y-4 text-left">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-200 mb-1.5">Nama Lengkap Siswa</label>
+                                    <input type="text" id="input-name" required maxlength="28" placeholder="Contoh: Muhammad Rafa"
+                                           class="w-full px-4 py-3 rounded-2xl bg-indigo-950/80 border-2 border-indigo-500/40 focus:border-amber-400 focus:outline-none text-white font-bold placeholder-indigo-400/60 text-sm sm:text-base">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-200 mb-1.5">Asal Madrasah / Kelas</label>
+                                    <input type="text" id="input-class" required maxlength="30" value="Kelas 1 MI - Kab. Jepara"
+                                           class="w-full px-4 py-3 rounded-2xl bg-indigo-950/80 border-2 border-indigo-500/40 focus:border-amber-400 focus:outline-none text-white font-bold placeholder-indigo-400/60 text-sm sm:text-base">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-200 mb-1.5">Kode Ruang Kelas</label>
+                                    <input type="text" id="input-room" required maxlength="15" value="JEPARA2026"
+                                           class="w-full px-4 py-3 rounded-2xl bg-indigo-950/80 border-2 border-indigo-500/40 focus:border-amber-400 focus:outline-none text-amber-300 font-extrabold uppercase text-sm sm:text-base">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-200 mb-1.5">Pilih Karakter Jagoan</label>
+                                    <div class="grid grid-cols-6 gap-1.5" id="avatar-selector">
+                                        <button type="button" onclick="selectAvatar('🦁')" class="avatar-btn selected text-xl sm:text-2xl py-2 rounded-xl bg-amber-500/30 border-2 border-amber-400 transition cursor-pointer">🦁</button>
+                                        <button type="button" onclick="selectAvatar('🐰')" class="avatar-btn text-xl sm:text-2xl py-2 rounded-xl bg-indigo-950/60 border-2 border-transparent hover:border-indigo-400 transition cursor-pointer">🐰</button>
+                                        <button type="button" onclick="selectAvatar('🐼')" class="avatar-btn text-xl sm:text-2xl py-2 rounded-xl bg-indigo-950/60 border-2 border-transparent hover:border-indigo-400 transition cursor-pointer">🐼</button>
+                                        <button type="button" onclick="selectAvatar('🦊')" class="avatar-btn text-xl sm:text-2xl py-2 rounded-xl bg-indigo-950/60 border-2 border-transparent hover:border-indigo-400 transition cursor-pointer">🦊</button>
+                                        <button type="button" onclick="selectAvatar('🦉')" class="avatar-btn text-xl sm:text-2xl py-2 rounded-xl bg-indigo-950/60 border-2 border-transparent hover:border-indigo-400 transition cursor-pointer">🦉</button>
+                                        <button type="button" onclick="selectAvatar('🚀')" class="avatar-btn text-xl sm:text-2xl py-2 rounded-xl bg-indigo-950/60 border-2 border-transparent hover:border-indigo-400 transition cursor-pointer">🚀</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full mt-3 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-heading font-extrabold text-lg sm:text-xl tracking-wide btn-3d cursor-pointer">
+                                MULAI KERJAKAN KUIS 🚀
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 2. LAYAR PERMAINAN KUIS -->
+                <section id="screen-game" class="hidden flex-col gap-4">
+                    <!-- HUD Pemain -->
+                    <div class="bg-indigo-900/60 backdrop-blur-md border border-indigo-400/20 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span id="hud-avatar" class="text-3xl bg-indigo-950 p-2 rounded-xl border border-indigo-500/30">🦁</span>
+                            <div>
+                                <div class="font-extrabold text-white text-sm sm:text-base" id="hud-name">Siswa</div>
+                                <div class="text-xs text-indigo-300" id="hud-class">Kelas 1 MI</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 sm:gap-3">
+                            <div class="bg-indigo-950/80 px-3 py-1.5 rounded-xl border border-indigo-500/30 text-center">
+                                <span class="text-[10px] uppercase text-indigo-300 block">Nomor</span>
+                                <span class="font-heading font-extrabold text-sm sm:text-base text-white"><span id="hud-q-num">1</span>/25</span>
+                            </div>
+                            <div class="bg-amber-500/20 px-3 py-1.5 rounded-xl border border-amber-400/40 text-center">
+                                <span class="text-[10px] uppercase text-amber-200 block">Skor</span>
+                                <span class="font-heading font-extrabold text-sm sm:text-base text-amber-300" id="hud-score">0</span>
+                            </div>
+                            <div class="bg-rose-500/20 px-3 py-1.5 rounded-xl border border-rose-400/40 text-center">
+                                <span class="text-[10px] uppercase text-rose-200 block">Streak</span>
+                                <span class="font-heading font-extrabold text-sm sm:text-base text-rose-300">🔥 <span id="hud-streak">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-indigo-950 h-3 rounded-full overflow-hidden border border-indigo-500/30">
+                        <div id="progress-bar" class="bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 h-full transition-all duration-500" style="width: 4%"></div>
+                    </div>
+
+                    <!-- Kartu Soal Utama -->
+                    <div class="bg-indigo-900/55 backdrop-blur-lg border border-indigo-400/25 rounded-3xl p-5 sm:p-8 shadow-2xl flex-1 flex flex-col justify-between">
+                        <!-- Bar Bab & Tombol Suara Pembaca Soal -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span id="q-bab" class="px-3 py-1 rounded-full bg-indigo-700/80 border border-indigo-400/30 text-indigo-100 text-xs font-extrabold">
+                                BAB 1. BUNYI YANG DIDENGAR
+                            </span>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="btn-read-aloud" onclick="readCurrentQuestion()"
+                                        class="px-4 py-2 rounded-full bg-sky-400 hover:bg-sky-300 text-indigo-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg transition active:scale-95 cursor-pointer">
+                                    <span>🔊</span> <span id="read-aloud-label">Bacakan Soal</span>
+                                </button>
+                                <span id="q-type-badge" class="hidden sm:inline-block px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
+                                    Pilihan Ganda
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Ilustrasi SVG -->
+                        <div id="q-illustration" class="hidden my-2 mx-auto w-36 h-36 sm:w-44 sm:h-44 bg-white rounded-3xl p-3 shadow-inner flex items-center justify-center animate-float-slow border-4 border-indigo-300/50">
+                        </div>
+
+                        <!-- Teks Cerita & Pertanyaan -->
+                        <div class="my-3 text-center">
+                            <p id="q-story" class="hidden bg-indigo-950/75 border border-indigo-400/30 rounded-2xl p-4 text-indigo-100 text-sm sm:text-base italic mb-4 leading-relaxed"></p>
+                            <h3 id="q-text" class="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-white leading-snug">
+                                Memuat soal...
+                            </h3>
+                        </div>
+
+                        <!-- Opsi Jawaban Pilihan Ganda -->
+                        <div id="mc-options" class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mt-4">
+                        </div>
+
+                        <!-- Area Game Menarik Garis (Soal 21 - 25) -->
+                        <div id="matching-area" class="hidden mt-4 w-full">
+                            <div class="bg-indigo-950/75 p-4 sm:p-6 rounded-2xl border border-indigo-400/30">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                    <p class="text-xs sm:text-sm font-extrabold text-amber-300">
+                                        ✏️ Tarik garis (atau klik kiri lalu klik kanan) untuk mencocokkan soal no. 21–25!
+                                    </p>
+                                    <button type="button" onclick="resetMatchingLines()" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-indigo-200 border border-indigo-500/40 font-bold cursor-pointer">
+                                        🔄 Ulangi Garis
+                                    </button>
+                                </div>
+
+                                <div id="matching-board" class="relative grid grid-cols-2 gap-6 sm:gap-16 items-stretch select-none">
+                                    <svg id="matching-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+                                    <div id="match-left-col" class="flex flex-col justify-between gap-3 z-20"></div>
+                                    <div id="match-right-col" class="flex flex-col justify-between gap-3 z-20"></div>
+                                </div>
+
+                                <button type="button" id="btn-submit-matching" onclick="submitMatchingAnswer()"
+                                        class="w-full mt-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-indigo-950 font-heading font-extrabold text-base sm:text-lg btn-3d cursor-pointer">
+                                    PERIKSA JAWABAN GARIS ✓
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Banner Umpan Balik -->
+                        <div id="feedback-banner" class="hidden mt-5 p-4 rounded-2xl text-center">
+                            <p id="feedback-title" class="font-heading font-extrabold text-lg sm:text-xl"></p>
+                            <p id="feedback-detail" class="text-xs sm:text-sm mt-1 opacity-90"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. LAYAR HASIL AKHIR & PODIUM JUARA -->
+                <section id="screen-result" class="hidden bg-indigo-900/55 backdrop-blur-lg border border-indigo-400/25 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <div class="text-center max-w-2xl mx-auto">
+                        <div class="text-5xl mb-2">🏆</div>
+                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-amber-300 mb-1">Alhamdulillah, Selesai!</h2>
+                        <p class="text-indigo-200 text-sm mb-6">Hebat sekali, <span id="res-name" class="font-extrabold text-white">Siswa</span>! Ini hasil latihan ASAS Bahasa Indonesia kamu:</p>
+
+                        <!-- Podium Juara Kelas -->
+                        <div id="podium-box" class="grid grid-cols-3 gap-2 sm:gap-4 items-end max-w-md mx-auto mb-6 pt-4">
+                            <!-- Diisi via JS -->
+                        </div>
+
+                        <!-- Rincian Nilai -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                            <div class="bg-indigo-950/75 border border-indigo-500/30 p-3.5 rounded-2xl">
+                                <span class="text-[11px] text-indigo-300 block">Skor Game</span>
+                                <span id="res-score" class="font-heading font-extrabold text-xl sm:text-2xl text-amber-400">0</span>
+                            </div>
+                            <div class="bg-emerald-950/75 border border-emerald-500/30 p-3.5 rounded-2xl">
+                                <span class="text-[11px] text-emerald-300 block">Pilihan Ganda</span>
+                                <span id="res-pg" class="font-heading font-extrabold text-xl sm:text-2xl text-emerald-400">0/20</span>
+                            </div>
+                            <div class="bg-purple-950/75 border border-purple-500/30 p-3.5 rounded-2xl">
+                                <span class="text-[11px] text-purple-300 block">Tarik Garis</span>
+                                <span id="res-match" class="font-heading font-extrabold text-xl sm:text-2xl text-purple-300">0/5</span>
+                            </div>
+                            <div class="bg-sky-950/75 border border-sky-500/30 p-3.5 rounded-2xl">
+                                <span class="text-[11px] text-sky-300 block">Nilai Akhir</span>
+                                <span id="res-grade" class="font-heading font-extrabold text-xl sm:text-2xl text-sky-400">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi Hasil -->
+                        <div class="flex flex-wrap justify-center gap-3 mb-6">
+                            <button type="button" onclick="sendResultToAlmaWa()"
+                                    class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-heading font-extrabold text-sm btn-3d cursor-pointer">
+                                💬 Kirim Hasil ke Guru Alma Bimbel (WA)
+                            </button>
+                            <button type="button" onclick="openAnswerKeyModal()"
+                                    class="px-5 py-3.5 rounded-2xl bg-indigo-700 hover:bg-indigo-600 text-white font-heading font-extrabold text-sm btn-3d cursor-pointer">
+                                📖 Kunci Jawaban & Pembahasan
+                            </button>
+                            <button type="button" onclick="restartQuiz()"
+                                    class="px-5 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-indigo-950 font-heading font-extrabold text-sm btn-3d cursor-pointer">
+                                🔄 Main Lagi
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- AREA KANAN: LIVE LEADERBOARD & EKSPOR REKAP GURU -->
+            <aside id="leaderboard-panel" class="hidden lg:flex flex-col w-full lg:w-80 xl:w-96 bg-indigo-950/90 backdrop-blur-lg border border-indigo-400/25 rounded-3xl p-5 shadow-2xl h-fit lg:sticky lg:top-20">
+                <div class="flex items-center justify-between border-b border-indigo-500/30 pb-3 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🏅</span>
+                        <div>
+                            <h3 class="font-heading font-extrabold text-base text-amber-300 leading-none">Peringkat Kelas</h3>
+                            <span class="text-[11px] text-indigo-300">Live Leaderboard Siswa</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleMobileLeaderboard()" class="lg:hidden text-xs bg-rose-500/30 px-2.5 py-1 rounded-lg text-rose-200 font-bold">Tutup</button>
+                </div>
+
+                <!-- Daftar Peringkat -->
+                <div id="leaderboard-list" class="space-y-2 max-h-[52vh] overflow-y-auto pr-1">
+                </div>
+
+                <!-- Fitur Ekspor / Impor Rekap Nilai Guru -->
+                <div class="mt-4 pt-3 border-t border-indigo-500/25 space-y-2">
+                    <p class="text-[11px] text-indigo-300 text-center">Alat Rekap Nilai Guru Alma Bimbel:</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="exportLeaderboardJson()" class="py-2 px-2.5 rounded-xl bg-indigo-800 hover:bg-indigo-700 text-indigo-100 text-[11px] font-bold transition cursor-pointer">
+                            📥 Ekspor Rekap
+                        </button>
+                        <button type="button" onclick="triggerImportLeaderboard()" class="py-2 px-2.5 rounded-xl bg-indigo-800 hover:bg-indigo-700 text-indigo-100 text-[11px] font-bold transition cursor-pointer">
+                            📤 Impor Rekap
+                        </button>
+                        <input type="file" id="import-rekap-input" accept=".json" class="hidden" onchange="handleImportLeaderboard(event)">
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- MODAL KUNCI JAWABAN & PEMBAHASAN LENGKAP -->
+    <div id="answer-key-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-indigo-950 border border-indigo-400/30 text-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-indigo-900 border-b border-indigo-500/30 flex items-center justify-between">
+                <h3 class="font-heading font-extrabold text-lg text-amber-300">📖 Kunci Jawaban & Pembahasan (No. 1 – 25)</h3>
+                <button type="button" onclick="closeAnswerKeyModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold cursor-pointer">✕</button>
+            </div>
+            <div id="answer-key-list" class="p-6 overflow-y-auto space-y-3 flex-1">
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI HALUS (PENGGANTI ALERT) -->
+    <div id="toast-box" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 text-white font-bold text-xs sm:text-sm shadow-2xl border border-emerald-400/40">
+    </div>
+
+    <!-- =========================================================================
+         SCRIPT UTAMA: PORTOFOLIO + GAME KUIS + TTS + MENARIK GARIS + LEADERBOARD
+    ========================================================================== -->
+    <script>
+        // ==========================================
+        // A. NAVIGASI SWITCHER (PORTOFOLIO <-> ARENA GAME)
+        // ==========================================
+        function launchGameArena() {
+            document.getElementById('portfolio-view').classList.add('hidden');
+            const gameView = document.getElementById('game-arena-view');
+            gameView.classList.remove('hidden');
+            gameView.classList.add('flex');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderLeaderboard();
+        }
+
+        function returnToPortfolio() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            const gameView = document.getElementById('game-arena-view');
+            gameView.classList.add('hidden');
+            gameView.classList.remove('flex');
+            document.getElementById('portfolio-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3000);
+        }
+
+        function copyCurrentPageLink() {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('✅ Link website berhasil disalin! Siap dibagikan ke WhatsApp.');
+        }
+
+        // ==========================================
+        // B. DATA & FILTER SUB-MENU KUMPULAN SOAL-SOAL
+        // ==========================================
+        const BANK_SOAL_PACKAGES = [
+            {
+                id: 'asas-bi-mi1',
+                category: 'mi-kelas1',
+                badge: 'MI Kelas 1 • TA 2026/2027',
+                title: 'ASAS Bahasa Indonesia Kelas I MI Kab. Jepara',
+                desc: 'Paket lengkap 25 soal (Bab 1–4) dilengkapi Suara Pembaca Soal Otomatis, Ilustrasi Gambar, dan Game Menarik Garis.',
+                meta: '25 Soal • Audio + Tarik Garis',
+                isFeaturedGame: true
+            },
+            {
+                id: 'asas-mtk-mi1',
+                category: 'mi-kelas1',
+                badge: 'MI Kelas 1 • Numerasi',
+                title: 'Latihan ASAS Matematika Kelas I MI',
+                desc: 'Modul latihan berhitung bilangan 1–20, penjumlahan & pengurangan benda konkret, serta pengenalan bangun datar.',
+                meta: '20 Soal • Modul PDF',
+                isFeaturedGame: false
+            },
+            {
+                id: 'asas-akidah-mi1',
+                category: 'mi-kelas1',
+                badge: 'Rumpun PAI • Kemenag',
+                title: 'Latihan ASAS Akidah Akhlak & Fiqih Kelas 1 MI',
+                desc: 'Kumpulan soal Rukun Islam, Rukun Iman, tata cara bersuci (wudhu), dan adab sehari-hari di rumah maupun madrasah.',
+                meta: '25 Soal • Modul PDF',
+                isFeaturedGame: false
+            },
+            {
+                id: 'am-mtk-6',
+                category: 'sd-mi-atas',
+                badge: 'SD/MI Kelas 4–6',
+                title: 'Try Out Asesmen Madrasah Matematika Jepara',
+                desc: 'Latihan soal pecahan, perbandingan, keliling & luas bangun datar, serta pengolahan data untuk persiapan ujian akhir.',
+                meta: '30 Soal • Modul PDF',
+                isFeaturedGame: false
+            },
+            {
+                id: 'am-ipas-5',
+                category: 'sd-mi-atas',
+                badge: 'SD/MI Kelas 4–6',
+                title: 'Bank Soal IPAS (Ilmu Pengetahuan Alam & Sosial)',
+                desc: 'Materi ekosistem, perubahan wujud benda, kenampakan alam Jawa Tengah, dan keragaman budaya.',
+                meta: '25 Soal • Modul PDF',
+                isFeaturedGame: false
+            },
+            {
+                id: 'modul-calistung',
+                category: 'calistung',
+                badge: 'PAUD / TK / Kelas 1',
+                title: 'Lembar Kerja Calistung & Suku Kata Bergambar',
+                desc: 'Latihan menyusun huruf menjadi kata (B-U-K-U, K-U-K-U, L-A-M-P-U), menebalkan huruf, dan berhitung ceria.',
+                meta: '15 Lembar • Modul PDF',
+                isFeaturedGame: false
+            }
+        ];
+
+        function filterBankSoal(category) {
+            document.querySelectorAll('.soal-tab').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'soal-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow transition cursor-pointer';
+                } else {
+                    btn.className = 'soal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition cursor-pointer';
+                }
+            });
+
+            const grid = document.getElementById('soal-cards-grid');
+            grid.innerHTML = '';
+
+            const filtered = category === 'semua'
+                ? BANK_SOAL_PACKAGES
+                : BANK_SOAL_PACKAGES.filter(item => item.category === category);
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = item.isFeaturedGame
+                    ? 'bg-gradient-to-b from-emerald-50 to-white rounded-3xl border-2 border-emerald-500 p-6 shadow-lg flex flex-col justify-between relative'
+                    : 'bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between';
+
+                const primaryAction = item.isFeaturedGame
+                    ? `<button type="button" onclick="launchGameArena()"
+                               class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">
+                           ▶️ Mulai Game Kuis (Full Arena)
+                       </button>`
+                    : `<a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel%20Mayong,%20saya%20ingin%20memesan/meminta%20modul%20PDF%20${encodeURIComponent(item.title)}" target="_blank" rel="noopener noreferrer"
+                          class="block text-center w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
+                           📥 Pesan Modul PDF via WhatsApp
+                       </a>`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full ${item.isFeaturedGame ? 'bg-amber-400 text-slate-950' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'} text-xs font-extrabold">
+                                ${item.badge}
+                            </span>
+                            <span class="text-xs font-bold text-slate-400">${item.meta}</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-lg text-slate-900 mb-2">${item.title}</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">${item.desc}</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100">
+                        ${primaryAction}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function sendQuickWaForm(e) {
+            e.preventDefault();
+            const parent = document.getElementById('wa-parent').value.trim();
+            const student = document.getElementById('wa-student').value.trim();
+            const grade = document.getElementById('wa-grade').value;
+            const note = document.getElementById('wa-note').value.trim();
+
+            const msg = `Assalamu'alaikum *Alma Bimbel* (Pancur Kajok Rt. 13 Rw. 03 Kec. Mayong Kab. Jepara),\n\nPerkenalkan saya *${parent}*.\nSaya ingin mendaftarkan/konsultasi belajar untuk putra/putri kami:\n• Nama Siswa: *${student}*\n• Jenjang/Kelas: *${grade}*\n• Catatan: ${note || '-'}\n\nTerima kasih.`;
+            window.open(`https://wa.me/6285536332320?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==========================================
+        // C. ASET ILUSTRASI SVG UNTUK SOAL BERGAMBAR
+        // ==========================================
+        const SVG_ASSETS = {
+            sapu: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <line x1="85" y1="15" x2="45" y2="70" stroke="#854d0e" stroke-width="7" stroke-linecap="round"/>
+                <path d="M35 65 L55 75 L40 108 L15 95 Z" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+                <line x1="25" y1="88" x2="20" y2="100" stroke="#78350f" stroke-width="2"/>
+                <line x1="33" y1="91" x2="28" y2="104" stroke="#78350f" stroke-width="2"/>
+                <line x1="41" y1="94" x2="36" y2="107" stroke="#78350f" stroke-width="2"/>
+                <rect x="33" y="63" width="24" height="8" rx="3" transform="rotate(26 33 63)" fill="#ef4444"/>
+            </svg>`,
+            kelinci: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <ellipse cx="45" cy="30" rx="8" ry="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+                <ellipse cx="45" cy="30" rx="4" ry="16" fill="#fbcfe8"/>
+                <ellipse cx="75" cy="30" rx="8" ry="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+                <ellipse cx="75" cy="30" rx="4" ry="16" fill="#fbcfe8"/>
+                <circle cx="60" cy="68" r="28" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+                <circle cx="50" cy="62" r="4" fill="#1e293b"/>
+                <circle cx="70" cy="62" r="4" fill="#1e293b"/>
+                <polygon points="56,70 64,70 60,75" fill="#f43f5e"/>
+                <path d="M52 78 Q60 85 68 78" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`,
+            sapi: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <path d="M30 35 Q20 20 35 25" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+                <path d="M90 35 Q100 20 85 25" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+                <rect x="32" y="32" width="56" height="58" rx="22" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+                <circle cx="45" cy="48" r="10" fill="#1e293b"/>
+                <circle cx="48" cy="52" r="3.5" fill="#ffffff"/>
+                <circle cx="72" cy="52" r="3.5" fill="#1e293b"/>
+                <ellipse cx="60" cy="74" rx="22" ry="14" fill="#fda4af"/>
+                <circle cx="52" cy="74" r="3" fill="#881337"/>
+                <circle cx="68" cy="74" r="3" fill="#881337"/>
+            </svg>`,
+            helm: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <path d="M25 65 C25 30, 95 30, 95 65 L90 85 L30 85 Z" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+                <path d="M35 55 L88 55 L85 75 L38 75 Z" fill="#38bdf8" opacity="0.85" stroke="#0284c7" stroke-width="2"/>
+                <path d="M45 85 L50 102 L70 102 L75 85" fill="none" stroke="#334155" stroke-width="4"/>
+            </svg>`,
+            baju: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <path d="M38 25 L15 45 L28 60 L38 50 L38 98 L82 98 L82 50 L92 60 L105 45 L82 25 L70 32 Q60 40 50 32 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="60" cy="52" r="3" fill="#ffffff"/>
+                <circle cx="60" cy="66" r="3" fill="#ffffff"/>
+                <circle cx="60" cy="80" r="3" fill="#ffffff"/>
+            </svg>`,
+            dorong_meja: `<svg viewBox="0 0 140 120" class="w-full h-full">
+                <circle cx="35" cy="35" r="12" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+                <path d="M35 47 L38 78 L25 102 M38 78 L52 102" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <path d="M36 55 L65 58" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+                <rect x="65" y="55" width="55" height="8" rx="2" fill="#b45309"/>
+                <line x1="72" y1="63" x2="72" y2="102" stroke="#78350f" stroke-width="5"/>
+                <line x1="112" y1="63" x2="112" y2="102" stroke="#78350f" stroke-width="5"/>
+                <path d="M85 40 L110 40 M103 34 L110 40 L103 46" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>`,
+            lampu: `<svg viewBox="0 0 120 120" class="w-full h-full">
+                <path d="M40 50 C40 25, 80 25, 80 50 C80 65, 70 70, 70 80 L50 80 C50 70, 40 65, 40 50 Z" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
+                <rect x="50" y="80" width="20" height="14" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+                <line x1="60" y1="10" x2="60" y2="18" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                <line x1="25" y1="30" x2="32" y2="35" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                <line x1="95" y1="30" x2="88" y2="35" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            </svg>`
+        };
+
+        // ==========================================
+        // D. BANK SOAL RESMI ASAS BAHASA INDONESIA KELAS I MI (2026/2027)
+        // ==========================================
+        const QUESTIONS = [
+            // A. PILIHAN GANDA (1 - 20)
+            {
+                id: 1, type: 'mc', bab: 'BAB 1. BUNYI YANG DIDENGAR',
+                question: 'Guru mengucapkan bunyi "meong ... meong ...". Bunyi tersebut berasal dari ....',
+                options: ['A. kucing', 'B. ayam', 'C. sapi'],
+                correctIndex: 0,
+                explanation: 'Kucing mengeluarkan bunyi "meong... meong...".'
+            },
+            {
+                id: 2, type: 'mc', bab: 'BAB 1. BUNYI YANG DIDENGAR',
+                question: 'Manakah bunyi yang terdengar paling keras?',
+                options: ['A. Suara bisikan', 'B. Suara petir', 'C. Suara detak jam'],
+                correctIndex: 1,
+                explanation: 'Suara petir terdengar paling keras dibandingkan suara bisikan dan detak jam.'
+            },
+            {
+                id: 3, type: 'mc', bab: 'BAB 1. BUNYI YANG DIDENGAR',
+                question: 'Berikut ini kata yang diawali huruf B adalah ....',
+                options: ['A. sapi', 'B. buku', 'C. meja'],
+                correctIndex: 1,
+                explanation: 'Kata "buku" diawali dengan huruf B.'
+            },
+            {
+                id: 4, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                question: 'Tempat yang aman untuk bermain adalah ....',
+                options: ['A. di tengah jalan raya', 'B. di dekat sungai', 'C. di halaman rumah'],
+                correctIndex: 2,
+                explanation: 'Di halaman rumah adalah tempat bermain yang aman.'
+            },
+            {
+                id: 5, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                question: 'Perhatikan kalimat berikut!\n"Awas, ada bola!"\nTanda baca yang tepat untuk mengakhiri kalimat tersebut adalah ....',
+                options: ['A. titik (.)', 'B. tanda tanya (?)', 'C. tanda seru (!)'],
+                correctIndex: 2,
+                explanation: 'Kalimat peringatan atau seruan diakhiri dengan tanda seru (!).'
+            },
+            {
+                id: 6, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                question: 'Kata yang diawali huruf H adalah ....',
+                options: ['A. hari', 'B. bola', 'C. meja'],
+                correctIndex: 0,
+                explanation: 'Kata "hari" diawali dengan huruf H.'
+            },
+            {
+                id: 7, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                question: 'Salah satu cara menjaga kesehatan tubuh adalah ....',
+                options: ['A. jarang mandi', 'B. rajin menggosok gigi', 'C. tidak mencuci tangan'],
+                correctIndex: 1,
+                explanation: 'Rajin menggosok gigi merupakan salah satu cara menjaga kesehatan tubuh.'
+            },
+            {
+                id: 8, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                svg: 'sapu',
+                question: 'Perhatikan gambar di atas! Huruf awal dari nama benda tersebut adalah ....',
+                options: ['A. S', 'B. B', 'C. M'],
+                correctIndex: 0,
+                explanation: 'Gambar tersebut adalah sapu. Huruf awalnya adalah S.'
+            },
+            {
+                id: 9, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                svg: 'kelinci',
+                question: 'Perhatikan gambar di atas! Kelinci bergerak dengan cara ....',
+                options: ['A. terbang', 'B. melompat', 'C. berenang'],
+                correctIndex: 1,
+                explanation: 'Kelinci bergerak dengan cara melompat.'
+            },
+            {
+                id: 10, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                question: 'Kata "lampu" jika diuraikan menjadi suku kata adalah ....',
+                options: ['A. la-mpu', 'B. lam-pu', 'C. l-am-pu'],
+                correctIndex: 1,
+                explanation: 'Suku kata dari "lampu" adalah lam-pu.'
+            },
+            {
+                id: 11, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                svg: 'sapi',
+                question: 'Perhatikan gambar di atas! Hewan tersebut mengeluarkan bunyi ....',
+                options: ['A. meong', 'B. guk-guk', 'C. moo'],
+                correctIndex: 2,
+                explanation: 'Sapi mengeluarkan bunyi "moo".'
+            },
+            {
+                id: 12, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                question: 'Lengkapilah kata berikut!\nB _ K U\nHuruf yang tepat untuk melengkapi kata tersebut adalah ....',
+                options: ['A. A', 'B. U', 'C. O'],
+                correctIndex: 1,
+                explanation: 'Huruf U melengkapi kata menjadi BUKU.'
+            },
+            {
+                id: 13, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                question: 'Permainan yang biasa dilakukan di dalam rumah adalah ....',
+                options: ['A. bermain layang-layang', 'B. bermain petak umpet di halaman', 'C. bermain puzzle'],
+                correctIndex: 2,
+                explanation: 'Bermain puzzle biasa dilakukan di dalam rumah.'
+            },
+            {
+                id: 14, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                story: 'Beni dan Siti bermain bersama. Mereka bermain bola di halaman. Beni menendang bola, sedangkan Siti menangkap bola.',
+                question: 'Siapakah yang menangkap bola?',
+                options: ['A. Beni', 'B. Siti', 'C. Ibu'],
+                correctIndex: 1,
+                explanation: 'Berdasarkan cerita, Siti yang menangkap bola.'
+            },
+            {
+                id: 15, type: 'mc', bab: 'BAB 2. ASYIKNYA BERMAIN',
+                svg: 'helm',
+                question: 'Perhatikan gambar di atas! Nama benda pada gambar diawali huruf ....',
+                options: ['A. H', 'B. B', 'C. L'],
+                correctIndex: 0,
+                explanation: 'Nama benda pada gambar adalah helm, diawali huruf H.'
+            },
+            {
+                id: 16, type: 'mc', bab: 'BAB 3. BAHAYA KUMAN',
+                svg: 'baju',
+                question: 'Perhatikan gambar di atas! Suku kata awal dari nama benda tersebut adalah ....',
+                options: ['A. bu', 'B. ba', 'C. bi'],
+                correctIndex: 1,
+                explanation: 'Baju memiliki suku kata awal "ba".'
+            },
+            {
+                id: 17, type: 'mc', bab: 'BAB 3. BAHAYA KUMAN',
+                question: 'Kita harus mencuci tangan sebelum makan agar ....',
+                options: ['A. tangan menjadi kotor', 'B. makanan menjadi dingin', 'C. kuman tidak masuk ke tubuh'],
+                correctIndex: 2,
+                explanation: 'Mencuci tangan sebelum makan mencegah kuman masuk ke tubuh.'
+            },
+            {
+                id: 18, type: 'mc', bab: 'BAB 4. PASTI BISA',
+                svg: 'dorong_meja',
+                question: 'Perhatikan gambar di atas! Kegiatan yang dilakukan anak tersebut adalah ....',
+                options: ['A. menarik meja', 'B. mendorong meja', 'C. mengangkat meja'],
+                correctIndex: 1,
+                explanation: 'Anak pada gambar sedang mendorong meja.'
+            },
+            {
+                id: 19, type: 'mc', bab: 'BAB 4. PASTI BISA',
+                story: 'Pada hari Minggu, Edo pergi bersama ayah. Mereka pergi ke kebun binatang. Edo melihat gajah, jerapah, dan monyet.',
+                question: 'Di manakah Edo melihat berbagai hewan?',
+                options: ['A. Di pasar', 'B. Di kebun binatang', 'C. Di sekolah'],
+                correctIndex: 1,
+                explanation: 'Edo melihat berbagai hewan di kebun binatang.'
+            },
+            {
+                id: 20, type: 'mc', bab: 'BAB 4. PASTI BISA',
+                question: 'Lengkapilah kalimat berikut!\nAdik bermain .... di halaman.',
+                options: ['A. tidur', 'B. makan', 'C. bola'],
+                correctIndex: 2,
+                explanation: 'Kalimat lengkapnya adalah: Adik bermain bola di halaman.'
+            },
+
+            // B. GAME MENARIK GARIS / MENCOCOKKAN (NOMOR 21 - 25)
+            {
+                id: '21-25',
+                type: 'matching',
+                bab: 'BAGIAN B • GAME MENARIK GARIS (SOAL NO. 21 – 25)',
+                question: 'Tariklah garis dari kotak soal di kiri ke jawaban yang tepat di sebelah kanan!',
+                pairs: [
+                    {
+                        id: 'p21',
+                        left: '21. Contoh benda yang mempunyai suara lemah',
+                        right: 'Jam tangan / langkah kaki pelan',
+                        explanation: 'Suara jam tangan dan langkah kaki pelan terdengar lemah.'
+                    },
+                    {
+                        id: 'p22',
+                        left: '22. Jenis kalimat: "Siapa nama temanmu"',
+                        right: 'Kalimat tanya',
+                        explanation: 'Kalimat "Siapa nama temanmu" termasuk kalimat tanya.'
+                    },
+                    {
+                        id: 'p23',
+                        left: '23. Dilakukan sebelum makan saat tangan kotor',
+                        right: 'Mencuci tangan pakai sabun',
+                        explanation: 'Mencuci tangan menggunakan sabun dan air bersih agar tetap sehat.'
+                    },
+                    {
+                        id: 'p24',
+                        left: '24. Susun huruf U – K – U – K menjadi kata',
+                        right: 'KUKU',
+                        explanation: 'Huruf U - K - U - K disusun menjadi kata KUKU.'
+                    },
+                    {
+                        id: 'p25',
+                        left: '25. Nama benda pada gambar di samping',
+                        right: 'LAMPU',
+                        svg: 'lampu',
+                        explanation: 'Gambar tersebut adalah sebuah LAMPU.'
+                    }
+                ],
+                explanation: 'Bagian B (Soal Nomor 21–25) telah selesai diperiksa!'
+            }
+        ];
+
+        // ==========================================
+        // E. STATE GAME, AUDIO TTS & LEADERBOARD LOCALSTORAGE
+        // ==========================================
+        const STORAGE_KEY = 'alma_bimbel_asas_bi_leaderboard_v1';
+
+        let state = {
+            name: '',
+            className: '',
+            roomCode: 'JEPARA2026',
+            avatar: '🦁',
+            currentIndex: 0,
+            score: 0,
+            streak: 0,
+            pgCorrect: 0,
+            matchCorrect: 0,
+            questionStartTime: 0,
+            isAnswering: false,
+            userAnswers: [],
+            soundEnabled: true,
+            selectedLeftId: null,
+            draggingLeftId: null,
+            tempLineEnd: null,
+            connections: {}
+        };
+
+        // Pembaca Soal Otomatis (Web Speech API id-ID)
+        function speakText(textToRead) {
+            if (!state.soundEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const cleaned = textToRead
+                    .replace(/\.\.\.\./g, ' titik-titik ')
+                    .replace(/\.\.\./g, ' ')
+                    .replace(/U – K – U – K/g, 'U, K, U, K')
+                    .replace(/B _ K U/g, 'B, titik-titik, K, U');
+
+                const utter = new SpeechSynthesisUtterance(cleaned);
+                utter.lang = 'id-ID';
+                utter.rate = 0.9; // Ramah anak Kelas 1 MI
+                utter.pitch = 1.06;
+
+                const lbl = document.getElementById('read-aloud-label');
+                utter.onstart = () => { if (lbl) lbl.textContent = 'Membacakan...'; };
+                utter.onend = () => { if (lbl) lbl.textContent = 'Bacakan Soal'; };
+                utter.onerror = () => { if (lbl) lbl.textContent = 'Bacakan Soal'; };
+
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        function readCurrentQuestion() {
+            const q = QUESTIONS[state.currentIndex];
+            if (!q) return;
+            let script = '';
+            if (q.story) script += `Bacalah cerita berikut. ${q.story}. `;
+            script += q.question + '. ';
+            if (q.type === 'mc' && q.options) {
+                script += 'Pilihannya: ' + q.options.join('. ');
+            } else if (q.type === 'matching') {
+                script += 'Tarik garis dari soal di sebelah kiri ke jawaban yang cocok di sebelah kanan.';
+            }
+            speakText(script);
+        }
+
+        function playSound(type) {
+            if (!state.soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') Tone.start();
+                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+                const now = Tone.now();
+                if (type === 'correct') {
+                    synth.triggerAttackRelease(['C5', 'E5', 'G5'], '16n', now);
+                    synth.triggerAttackRelease(['C6'], '8n', now + 0.12);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(['E3', 'Eb3'], '8n', now);
+                } else if (type === 'connect') {
+                    synth.triggerAttackRelease(['G5'], '32n', now);
+                } else if (type === 'finish') {
+                    synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '4n', now);
+                }
+            } catch (e) {}
+        }
+
+        function toggleAudio() {
+            state.soundEnabled = !state.soundEnabled;
+            if (!state.soundEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('toggle-sound').textContent = state.soundEnabled ? '🔊' : '🔇';
+        }
+
+        function selectAvatar(emoji) {
+            state.avatar = emoji;
+            document.querySelectorAll('.avatar-btn').forEach(btn => {
+                if (btn.textContent.trim() === emoji) {
+                    btn.classList.add('bg-amber-500/30', 'border-amber-400');
+                    btn.classList.remove('bg-indigo-950/60', 'border-transparent');
+                } else {
+                    btn.classList.remove('bg-amber-500/30', 'border-amber-400');
+                    btn.classList.add('bg-indigo-950/60', 'border-transparent');
+                }
+            });
+        }
+
+        function toggleMobileLeaderboard() {
+            const panel = document.getElementById('leaderboard-panel');
+            panel.classList.toggle('hidden');
+            panel.classList.toggle('fixed');
+            panel.classList.toggle('inset-4');
+            panel.classList.toggle('z-50');
+        }
+
+        // ==========================================
+        // F. LIVE LEADERBOARD (LOCALSTORAGE + SIMULASI + EKSPOR/IMPOR)
+        // ==========================================
+        function getLeaderboardData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+
+            // Data awal siswa Alma Bimbel / MI Kab. Jepara agar suasana kelas hidup
+            const initialSeed = [
+                { id: 'seed-1', name: 'Aisyah Putri', className: 'MI Mayong Jepara', room: 'JEPARA2026', avatar: '🦉', score: 2680, grade: 96, progress: '25/25', finished: true },
+                { id: 'seed-2', name: 'M. Rizky Pratama', className: 'MI Pancur Jepara', room: 'JEPARA2026', avatar: '🚀', score: 2450, grade: 88, progress: '25/25', finished: true },
+                { id: 'seed-3', name: 'Zahra Nabila', className: 'Kelas 1 MI Jepara', room: 'JEPARA2026', avatar: '🐰', score: 2120, grade: 80, progress: '20/25', finished: false }
+            ];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(initialSeed));
+            return initialSeed;
+        }
+
+        function savePlayerToLeaderboard(isFinished = false) {
+            const list = getLeaderboardData();
+            const playerId = `${state.name.toLowerCase()}_${state.roomCode.toLowerCase()}`;
+            const totalCorrect = state.pgCorrect + state.matchCorrect;
+            const grade100 = Math.round((totalCorrect / 25) * 100);
+            const progLabel = isFinished ? '25/25' : `${Math.min(25, state.currentIndex + 1)}/25`;
+
+            const entry = {
+                id: playerId,
+                name: state.name,
+                className: state.className,
+                room: state.roomCode,
+                avatar: state.avatar,
+                score: state.score,
+                grade: grade100,
+                progress: progLabel,
+                finished: isFinished,
+                isSelf: true
+            };
+
+            const existingIdx = list.findIndex(item => item.id === playerId);
+            if (existingIdx >= 0) {
+                list[existingIdx] = entry;
+            } else {
+                list.push(entry);
+            }
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const list = getLeaderboardData();
+            const sorted = [...list].sort((a, b) => (b.score || 0) - (a.score || 0));
+            const container = document.getElementById('leaderboard-list');
+            if (!container) return;
+
+            container.innerHTML = '';
+            sorted.forEach((p, idx) => {
+                let rankBadge = `<span class="w-7 h-7 rounded-lg bg-indigo-800 text-indigo-200 font-extrabold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>`;
+                if (idx === 0) rankBadge = `<span class="w-7 h-7 rounded-lg bg-amber-400 text-indigo-950 font-extrabold text-sm flex items-center justify-center shrink-0 shadow">🥇</span>`;
+                if (idx === 1) rankBadge = `<span class="w-7 h-7 rounded-lg bg-slate-300 text-indigo-950 font-extrabold text-sm flex items-center justify-center shrink-0 shadow">🥈</span>`;
+                if (idx === 2) rankBadge = `<span class="w-7 h-7 rounded-lg bg-amber-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow">🥉</span>`;
+
+                const row = document.createElement('div');
+                row.className = `flex items-center justify-between p-2.5 rounded-2xl border ${
+                    p.isSelf ? 'bg-amber-500/20 border-amber-400 shadow' : 'bg-indigo-900/45 border-indigo-500/20'
+                }`;
+                row.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0">
+                        ${rankBadge}
+                        <span class="text-xl">${p.avatar || '🦁'}</span>
+                        <div class="truncate">
+                            <p class="font-extrabold text-xs text-white truncate">
+                                ${escapeHtml(p.name)} ${p.isSelf ? '<span class="text-[9px] bg-amber-400 text-indigo-950 px-1.5 py-0.2 rounded font-black ml-1">KAMU</span>' : ''}
+                            </p>
+                            <p class="text-[10px] text-indigo-300 truncate">${escapeHtml(p.className)} • ${p.finished ? '✅ Selesai' : p.progress}</p>
+                        </div>
+                    </div>
+                    <div class="font-heading font-extrabold text-sm text-amber-300 pl-2">${p.score}</div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function exportLeaderboardJson() {
+            const data = getLeaderboardData();
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Rekap_Nilai_ASAS_AlmaBimbel_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📥 File rekap nilai siswa berhasil diunduh!');
+        }
+
+        function triggerImportLeaderboard() {
+            document.getElementById('import-rekap-input').click();
+        }
+
+        function handleImportLeaderboard(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const imported = JSON.parse(ev.target.result);
+                    if (Array.isArray(imported)) {
+                        const current = getLeaderboardData();
+                        const mergedMap = new Map();
+                        [...current, ...imported].forEach(item => mergedMap.set(item.id, item));
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(mergedMap.values())));
+                        renderLeaderboard();
+                        showToast('📤 Rekap nilai berhasil digabungkan ke Peringkat Kelas!');
+                    }
+                } catch (err) {
+                    showToast('⚠️ Format file rekap tidak valid.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ==========================================
+        // G. ALUR PERMAINAN (MULAI, JAWAB PG, TARIK GARIS, HASIL)
+        // ==========================================
+        function handleStartQuiz(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('input-name').value.trim();
+            const classVal = document.getElementById('input-class').value.trim();
+            const roomVal = document.getElementById('input-room').value.trim().toUpperCase() || 'JEPARA2026';
+            if (!nameVal || !classVal) return;
+
+            state.name = nameVal;
+            state.className = classVal;
+            state.roomCode = roomVal;
+            state.currentIndex = 0;
+            state.score = 0;
+            state.streak = 0;
+            state.pgCorrect = 0;
+            state.matchCorrect = 0;
+            state.userAnswers = [];
+
+            document.getElementById('active-room-label').textContent = state.roomCode;
+            document.getElementById('hud-avatar').textContent = state.avatar;
+            document.getElementById('hud-name').textContent = state.name;
+            document.getElementById('hud-class').textContent = state.className;
+
+            document.getElementById('screen-lobby').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+            document.getElementById('screen-game').classList.add('flex');
+
+            savePlayerToLeaderboard(false);
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = QUESTIONS[state.currentIndex];
+            state.isAnswering = true;
+            state.questionStartTime = Date.now();
+
+            const displayQNum = q.type === 'matching' ? '21-25' : (state.currentIndex + 1);
+            document.getElementById('hud-q-num').textContent = displayQNum;
+            document.getElementById('hud-score').textContent = state.score;
+            document.getElementById('hud-streak').textContent = state.streak;
+
+            const pct = (state.currentIndex / QUESTIONS.length) * 100;
+            document.getElementById('progress-bar').style.width = `${Math.max(4, pct)}%`;
+
+            document.getElementById('q-bab').textContent = q.bab;
+            document.getElementById('q-type-badge').textContent = q.type === 'mc' ? 'Pilihan Ganda' : 'Tarik Garis (5 Soal)';
+
+            const illusEl = document.getElementById('q-illustration');
+            if (q.svg && SVG_ASSETS[q.svg]) {
+                illusEl.innerHTML = SVG_ASSETS[q.svg];
+                illusEl.classList.remove('hidden');
+            } else {
+                illusEl.classList.add('hidden');
+                illusEl.innerHTML = '';
+            }
+
+            const storyEl = document.getElementById('q-story');
+            if (q.story) {
+                storyEl.textContent = `"${q.story}"`;
+                storyEl.classList.remove('hidden');
+            } else {
+                storyEl.classList.add('hidden');
+            }
+
+            document.getElementById('q-text').innerText = q.question;
+            document.getElementById('feedback-banner').classList.add('hidden');
+
+            const mcContainer = document.getElementById('mc-options');
+            const matchingContainer = document.getElementById('matching-area');
+
+            if (q.type === 'mc') {
+                matchingContainer.classList.add('hidden');
+                mcContainer.classList.remove('hidden');
+                mcContainer.innerHTML = '';
+
+                const cardColors = [
+                    'from-sky-500 to-blue-600 border-sky-300/40',
+                    'from-amber-500 to-orange-600 border-amber-300/40',
+                    'from-emerald-500 to-teal-600 border-emerald-300/40'
+                ];
+
+                q.options.forEach((optText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `option-card btn-3d bg-gradient-to-b ${cardColors[idx]} border-2 rounded-2xl p-4 sm:p-6 text-left sm:text-center font-extrabold text-lg sm:text-xl text-white shadow-lg flex items-center sm:justify-center gap-3 cursor-pointer`;
+                    btn.innerHTML = `<span>${optText}</span>`;
+                    btn.onclick = () => submitMcAnswer(idx);
+                    mcContainer.appendChild(btn);
+                });
+            } else if (q.type === 'matching') {
+                mcContainer.classList.add('hidden');
+                matchingContainer.classList.remove('hidden');
+                initMatchingBoard(q);
+            }
+
+            setTimeout(() => readCurrentQuestion(), 350);
+        }
+
+        function submitMcAnswer(selectedIndex) {
+            if (!state.isAnswering) return;
+            state.isAnswering = false;
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+            const q = QUESTIONS[state.currentIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            const elapsedSec = Math.min(20, (Date.now() - state.questionStartTime) / 1000);
+
+            const allBtns = document.querySelectorAll('#mc-options button');
+            allBtns.forEach((b, idx) => {
+                b.disabled = true;
+                if (idx === q.correctIndex) {
+                    b.className = 'bg-emerald-500 border-4 border-white rounded-2xl p-4 sm:p-6 text-center font-extrabold text-lg sm:text-xl text-white shadow-xl scale-105';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    b.className = 'bg-rose-600 border-2 border-rose-300 rounded-2xl p-4 sm:p-6 text-center font-extrabold text-lg sm:text-xl text-white opacity-85';
+                } else {
+                    b.classList.add('opacity-40');
+                }
+            });
+
+            if (isCorrect) {
+                playSound('correct');
+                state.pgCorrect++;
+                state.streak++;
+                const speedBonus = Math.round((20 - elapsedSec) * 2.5);
+                const streakBonus = Math.min(50, state.streak * 10);
+                const earned = 100 + speedBonus + streakBonus;
+                state.score += earned;
+                showFeedback(true, `🎉 Hebat! Jawaban Benar! (+${earned} Poin)`, q.explanation);
+            } else {
+                playSound('wrong');
+                state.streak = 0;
+                showFeedback(false, `💡 Kurang Tepat! Jawaban: ${q.options[q.correctIndex]}`, q.explanation);
+            }
+
+            state.userAnswers.push({
+                num: q.id,
+                question: q.question,
+                userAnswer: q.options[selectedIndex],
+                correctAnswer: q.options[q.correctIndex],
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            document.getElementById('hud-score').textContent = state.score;
+            document.getElementById('hud-streak').textContent = state.streak;
+            savePlayerToLeaderboard(false);
+
+            setTimeout(() => {
+                state.currentIndex++;
+                loadQuestion();
+            }, 2000);
+        }
+
+        // ==========================================
+        // H. LOGIKA GAME MENARIK GARIS (SOAL 21 - 25)
+        // ==========================================
+        const LINE_COLORS = ['#38bdf8', '#fbbf24', '#34d399', '#f472b6', '#a78bfa'];
+
+        function initMatchingBoard(q) {
+            state.selectedLeftId = null;
+            state.draggingLeftId = null;
+            state.tempLineEnd = null;
+            state.connections = {};
+
+            const leftCol = document.getElementById('match-left-col');
+            const rightCol = document.getElementById('match-right-col');
+            document.getElementById('btn-submit-matching').disabled = false;
+
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            const shuffledRight = [...q.pairs].sort(() => Math.random() - 0.5);
+
+            q.pairs.forEach((pair) => {
+                const leftItem = document.createElement('div');
+                leftItem.dataset.leftId = pair.id;
+                leftItem.className = 'match-left-item relative bg-indigo-800/90 hover:bg-indigo-700 border-2 border-indigo-400/50 rounded-2xl p-3 sm:p-4 text-xs sm:text-sm font-extrabold text-white cursor-pointer flex items-center justify-between gap-2 transition shadow-md';
+
+                let miniSvg = '';
+                if (pair.svg && SVG_ASSETS[pair.svg]) {
+                    miniSvg = `<div class="w-10 h-10 bg-white rounded-lg p-1 shrink-0">${SVG_ASSETS[pair.svg]}</div>`;
+                }
+
+                leftItem.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        ${miniSvg}
+                        <span>${pair.left}</span>
+                    </div>
+                    <span class="w-4 h-4 rounded-full bg-amber-400 border-2 border-indigo-950 shrink-0 shadow"></span>
+                `;
+                leftItem.addEventListener('pointerdown', (e) => handleLeftPointerDown(e, pair.id));
+                leftCol.appendChild(leftItem);
+            });
+
+            shuffledRight.forEach((pair) => {
+                const rightItem = document.createElement('div');
+                rightItem.dataset.rightId = pair.id;
+                rightItem.className = 'match-right-item relative bg-indigo-900/90 hover:bg-indigo-800 border-2 border-sky-400/40 rounded-2xl p-3 sm:p-4 text-xs sm:text-sm font-extrabold text-amber-200 cursor-pointer flex items-center gap-2.5 transition shadow-md';
+                rightItem.innerHTML = `
+                    <span class="w-4 h-4 rounded-full bg-sky-400 border-2 border-indigo-950 shrink-0 shadow"></span>
+                    <span>${pair.right}</span>
+                `;
+                rightItem.addEventListener('click', () => handleRightClick(pair.id));
+                rightCol.appendChild(rightItem);
+            });
+
+            const board = document.getElementById('matching-board');
+            board.onpointermove = handleBoardPointerMove;
+            board.onpointerup = handleBoardPointerUp;
+
+            setTimeout(drawMatchingLines, 60);
+        }
+
+        function handleLeftPointerDown(e, leftId) {
+            if (!state.isAnswering) return;
+            state.selectedLeftId = leftId;
+            state.draggingLeftId = leftId;
+            highlightSelectedLeft();
+            drawMatchingLines();
+        }
+
+        function handleBoardPointerMove(e) {
+            if (!state.draggingLeftId || !state.isAnswering) return;
+            const boardRect = document.getElementById('matching-board').getBoundingClientRect();
+            state.tempLineEnd = {
+                x: e.clientX - boardRect.left,
+                y: e.clientY - boardRect.top
+            };
+            drawMatchingLines();
+        }
+
+        function handleBoardPointerUp(e) {
+            if (!state.draggingLeftId || !state.isAnswering) return;
+            const elemBelow = document.elementFromPoint(e.clientX, e.clientY);
+            const rightCard = elemBelow ? elemBelow.closest('.match-right-item') : null;
+            if (rightCard && rightCard.dataset.rightId) {
+                connectPair(state.draggingLeftId, rightCard.dataset.rightId);
+            }
+            state.draggingLeftId = null;
+            state.tempLineEnd = null;
+            drawMatchingLines();
+        }
+
+        function handleRightClick(rightId) {
+            if (!state.isAnswering) return;
+            if (state.selectedLeftId) {
+                connectPair(state.selectedLeftId, rightId);
+                state.selectedLeftId = null;
+                highlightSelectedLeft();
+                drawMatchingLines();
+            }
+        }
+
+        function connectPair(leftId, rightId) {
+            Object.keys(state.connections).forEach(k => {
+                if (state.connections[k] === rightId) delete state.connections[k];
+            });
+            state.connections[leftId] = rightId;
+            playSound('connect');
+            drawMatchingLines();
+        }
+
+        function resetMatchingLines() {
+            if (!state.isAnswering) return;
+            state.connections = {};
+            state.selectedLeftId = null;
+            highlightSelectedLeft();
+            drawMatchingLines();
+        }
+
+        function highlightSelectedLeft() {
+            document.querySelectorAll('.match-left-item').forEach(el => {
+                if (el.dataset.leftId === state.selectedLeftId) {
+                    el.classList.add('ring-4', 'ring-amber-400', 'bg-indigo-700');
+                } else {
+                    el.classList.remove('ring-4', 'ring-amber-400', 'bg-indigo-700');
+                }
+            });
+        }
+
+        function drawMatchingLines(showResultMode = false) {
+            const svg = document.getElementById('matching-svg');
+            const board = document.getElementById('matching-board');
+            if (!svg || !board) return;
+
+            const boardRect = board.getBoundingClientRect();
+            svg.innerHTML = '';
+
+            document.querySelectorAll('.match-left-item').forEach((leftEl, idx) => {
+                const leftId = leftEl.dataset.leftId;
+                const rightId = state.connections[leftId];
+                const lRect = leftEl.getBoundingClientRect();
+                const x1 = lRect.right - boardRect.left - 8;
+                const y1 = lRect.top + lRect.height / 2 - boardRect.top;
+
+                if (rightId) {
+                    const rightEl = document.querySelector(`.match-right-item[data-right-id="${rightId}"]`);
+                    if (rightEl) {
+                        const rRect = rightEl.getBoundingClientRect();
+                        const x2 = rRect.left - boardRect.left + 8;
+                        const y2 = rRect.top + rRect.height / 2 - boardRect.top;
+
+                        let strokeColor = LINE_COLORS[idx % LINE_COLORS.length];
+                        if (showResultMode) {
+                            strokeColor = (leftId === rightId) ? '#10b981' : '#f43f5e';
+                        }
+
+                        const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                        const ctrlOffset = (x2 - x1) * 0.45;
+                        line.setAttribute('d', `M ${x1} ${y1} C ${x1 + ctrlOffset} ${y1}, ${x2 - ctrlOffset} ${y2}, ${x2} ${y2}`);
+                        line.setAttribute('stroke', strokeColor);
+                        line.setAttribute('stroke-width', '5');
+                        line.setAttribute('stroke-linecap', 'round');
+                        line.setAttribute('fill', 'none');
+                        svg.appendChild(line);
+                    }
+                }
+
+                if (state.draggingLeftId === leftId && state.tempLineEnd) {
+                    const tempLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    tempLine.setAttribute('x1', x1);
+                    tempLine.setAttribute('y1', y1);
+                    tempLine.setAttribute('x2', state.tempLineEnd.x);
+                    tempLine.setAttribute('y2', state.tempLineEnd.y);
+                    tempLine.setAttribute('stroke', '#fbbf24');
+                    tempLine.setAttribute('stroke-width', '4');
+                    tempLine.setAttribute('stroke-dasharray', '6 6');
+                    svg.appendChild(tempLine);
+                }
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            if (QUESTIONS[state.currentIndex]?.type === 'matching') {
+                drawMatchingLines(!state.isAnswering);
+            }
+        });
+
+        function submitMatchingAnswer() {
+            if (!state.isAnswering) return;
+            const q = QUESTIONS[state.currentIndex];
+
+            if (Object.keys(state.connections).length < q.pairs.length) {
+                showFeedback(false, '⚠️ Belum Lengkap!', 'Hubungkan semua 5 soal di sebelah kiri dengan pasangan di kanan terlebih dahulu.');
+                speakText('Hubungkan semua lima soal di sebelah kiri terlebih dahulu.');
+                return;
+            }
+
+            state.isAnswering = false;
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('btn-submit-matching').disabled = true;
+
+            drawMatchingLines(true);
+
+            let matchedCount = 0;
+            q.pairs.forEach((pair, idx) => {
+                const chosenRightId = state.connections[pair.id];
+                const isPairCorrect = chosenRightId === pair.id;
+                if (isPairCorrect) matchedCount++;
+
+                const chosenPairObj = q.pairs.find(p => p.id === chosenRightId);
+                state.userAnswers.push({
+                    num: 21 + idx,
+                    question: pair.left,
+                    userAnswer: chosenPairObj ? chosenPairObj.right : '-',
+                    correctAnswer: pair.right,
+                    isCorrect: isPairCorrect,
+                    explanation: pair.explanation
+                });
+            });
+
+            state.matchCorrect = matchedCount;
+            const earned = matchedCount * 140;
+            state.score += earned;
+
+            if (matchedCount === q.pairs.length) {
+                playSound('correct');
+                showFeedback(true, `🎉 Luar Biasa! Semua 5 Garis Cocok! (+${earned} Poin)`, q.explanation);
+            } else {
+                playSound(matchedCount >= 3 ? 'correct' : 'wrong');
+                showFeedback(matchedCount >= 3, `✨ Kamu mencocokkan ${matchedCount} dari 5 pasangan dengan benar! (+${earned} Poin)`, 'Garis hijau artinya benar, garis merah kurang tepat.');
+            }
+
+            document.getElementById('hud-score').textContent = state.score;
+            savePlayerToLeaderboard(true);
+
+            setTimeout(() => {
+                finishQuiz();
+            }, 2800);
+        }
+
+        function showFeedback(isCorrect, title, detail) {
+            const banner = document.getElementById('feedback-banner');
+            const titleEl = document.getElementById('feedback-title');
+            const detailEl = document.getElementById('feedback-detail');
+
+            banner.className = `mt-5 p-4 rounded-2xl text-center border-2 ${
+                isCorrect
+                    ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
+                    : 'bg-rose-500/25 border-rose-400 text-rose-200'
+            }`;
+            titleEl.textContent = title;
+            detailEl.textContent = detail;
+            banner.classList.remove('hidden');
+        }
+
+        // ==========================================
+        // I. LAYAR HASIL AKHIR, PODIUM JUARA & KIRIM WA GURU
+        // ==========================================
+        function finishQuiz() {
+            playSound('finish');
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 130, spread: 85, origin: { y: 0.6 } });
+            }
+
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('flex');
+            document.getElementById('screen-result').classList.remove('hidden');
+
+            const totalCorrect = state.pgCorrect + state.matchCorrect;
+            const grade100 = Math.round((totalCorrect / 25) * 100);
+
+            document.getElementById('res-name').textContent = state.name;
+            document.getElementById('res-score').textContent = state.score;
+            document.getElementById('res-pg').textContent = `${state.pgCorrect}/20`;
+                            document.getElementById('res-match').textContent = `${state.matchCorrect}/5`;
+            document.getElementById('res-grade').textContent = grade100;
+
+            renderPodium();
+        }
+
+        function renderPodium() {
+            const sorted = [...getLeaderboardData()].sort((a, b) => (b.score || 0) - (a.score || 0));
+            const top3 = [sorted[1], sorted[0], sorted[2]]; // Urutan visual podium: Juara 2, Juara 1, Juara 3
+            const podiumBox = document.getElementById('podium-box');
+            podiumBox.innerHTML = '';
+
+            const styles = [
+                { rank: '🥈 Juara 2', height: 'h-24', bg: 'from-slate-400/30 to-slate-600/30 border-slate-300/50' },
+                { rank: '🥇 Juara 1', height: 'h-32', bg: 'from-amber-400/40 to-amber-600/30 border-amber-400' },
+                { rank: '🥉 Juara 3', height: 'h-20', bg: 'from-orange-500/30 to-amber-800/30 border-amber-600/50' }
+            ];
+
+            top3.forEach((player, idx) => {
+                if (!player) {
+                    podiumBox.innerHTML += '<div></div>';
+                    return;
+                }
+                const st = styles[idx];
+                podiumBox.innerHTML += `
+                    <div class="flex flex-col items-center">
+                        <span class="text-2xl sm:text-3xl mb-1">${player.avatar || '🦁'}</span>
+                        <p class="text-[11px] sm:text-xs font-extrabold text-white truncate max-w-full px-1">${escapeHtml(player.name)}</p>
+                        <p class="text-[10px] font-bold text-amber-300 mb-1">${player.score} pts</p>
+                        <div class="w-full ${st.height} rounded-t-2xl bg-gradient-to-t ${st.bg} border-t-2 border-x-2 flex items-center justify-center font-heading font-extrabold text-xs sm:text-sm text-white">
+                            ${st.rank}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function sendResultToAlmaWa() {
+            const totalCorrect = state.pgCorrect + state.matchCorrect;
+            const grade100 = Math.round((totalCorrect / 25) * 100);
+            const msg = `Assalamu'alaikum *Guru Alma Bimbel* (Mayong - Jepara),\n\nLaporan Hasil Latihan Game ASAS Bahasa Indonesia Kelas I MI (TA 2026/2027):\n• Nama Siswa: *${state.name}*\n• Kelas/Madrasah: *${state.className}*\n• Benar Pilihan Ganda: *${state.pgCorrect}/20*\n• Benar Tarik Garis: *${state.matchCorrect}/5*\n• Skor Game: *${state.score} Poin*\n• Nilai Akhir: *${grade100}*\n\nTerima kasih Alma Bimbel!`;
+            window.open(`https://wa.me/6285536332320?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function openAnswerKeyModal() {
+            const listEl = document.getElementById('answer-key-list');
+            listEl.innerHTML = '';
+
+            state.userAnswers.forEach(item => {
+                const div = document.createElement('div');
+                div.className = `p-4 rounded-2xl border ${
+                    item.isCorrect ? 'bg-emerald-950/60 border-emerald-500/40' : 'bg-rose-950/60 border-rose-500/40'
+                }`;
+                div.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-extrabold text-xs text-amber-300">Soal Nomor ${item.num}</span>
+                        <span class="text-xs font-extrabold px-2 py-0.5 rounded ${item.isCorrect ? 'bg-emerald-500/30 text-emerald-300' : 'bg-rose-500/30 text-rose-300'}">
+                            ${item.isCorrect ? '✓ Benar' : '✕ Perlu Belajar Lagi'}
+                        </span>
+                    </div>
+                    <p class="text-sm font-bold text-white mb-1.5">${escapeHtml(item.question)}</p>
+                    <p class="text-xs text-indigo-200">Jawabanmu: <span class="font-extrabold text-white">${escapeHtml(item.userAnswer)}</span></p>
+                    ${!item.isCorrect ? `<p class="text-xs text-emerald-300 mt-0.5">Kunci Jawaban: <span class="font-extrabold">${escapeHtml(item.correctAnswer)}</span></p>` : ''}
+                    <p class="text-xs text-indigo-300 italic mt-1">${escapeHtml(item.explanation)}</p>
+                `;
+                listEl.appendChild(div);
+            });
+
+            document.getElementById('answer-key-modal').classList.remove('hidden');
+        }
+
+        function closeAnswerKeyModal() {
+            document.getElementById('answer-key-modal').classList.add('hidden');
+        }
+
+        function restartQuiz() {
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-lobby').classList.remove('hidden');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        // Inisialisasi awal saat halaman dimuat
+        filterBankSoal('semua');
+        renderLeaderboard();
+    </script>
+</body>
+</html>
